@@ -1,0 +1,353 @@
+[
+  {
+    "slug": "the-light-i-almost-missed",
+    "key": "the-light-i-almost-missed",
+    "perspectiveCorners": [
+      [
+        12,
+        10
+      ],
+      [
+        1318,
+        6
+      ],
+      [
+        1320,
+        1785
+      ],
+      [
+        8,
+        1790
+      ]
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1295,
+    "height": 1762,
+    "sourceWidth": 1334,
+    "sourceHeight": 1800
+  },
+  {
+    "slug": "magnolia-nocturne",
+    "key": "magnolia-study-color",
+    "cropBounds": [
+      9,
+      10,
+      1642,
+      1173
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1617,
+    "height": 1151,
+    "sourceWidth": 1648,
+    "sourceHeight": 1176
+  },
+  {
+    "slug": "sunset-tide",
+    "key": "sunset-tide",
+    "cropBounds": [
+      2,
+      2,
+      1177,
+      1558
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1163,
+    "height": 1540,
+    "sourceWidth": 1179,
+    "sourceHeight": 1560
+  },
+  {
+    "slug": "coffee-between-continents",
+    "key": "coffee-between-continents",
+    "cropBounds": [
+      2,
+      2,
+      1116,
+      1558
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1102,
+    "height": 1540,
+    "sourceWidth": 1118,
+    "sourceHeight": 1560
+  },
+  {
+    "slug": "lakeside-banyan",
+    "key": "lakeside-banyan",
+    "perspectiveCorners": [
+      [
+        7,
+        17
+      ],
+      [
+        1004,
+        7
+      ],
+      [
+        1013,
+        732
+      ],
+      [
+        9,
+        746
+      ]
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 991,
+    "height": 719,
+    "sourceWidth": 1022,
+    "sourceHeight": 750
+  },
+  {
+    "slug": "cascade",
+    "key": "cascade",
+    "perspectiveCorners": [
+      [
+        3,
+        8
+      ],
+      [
+        1194,
+        8
+      ],
+      [
+        1197,
+        1210
+      ],
+      [
+        3,
+        1217
+      ]
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1181,
+    "height": 1194,
+    "sourceWidth": 1230,
+    "sourceHeight": 1225
+  },
+  {
+    "slug": "leaf-canopy",
+    "key": "leaf-canopy",
+    "cropBounds": [
+      0,
+      0,
+      919,
+      632
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 909,
+    "height": 626,
+    "sourceWidth": 919,
+    "sourceHeight": 632
+  },
+  {
+    "slug": "lime-slices",
+    "key": "lime-slices",
+    "cropBounds": [
+      8,
+      2,
+      1047,
+      1918
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1029,
+    "height": 1896,
+    "sourceWidth": 1049,
+    "sourceHeight": 1920
+  },
+  {
+    "slug": "mangrove-at-dusk",
+    "key": "mangrove-dusk",
+    "cropBounds": [
+      2,
+      2,
+      1798,
+      1423
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1778,
+    "height": 1407,
+    "sourceWidth": 1800,
+    "sourceHeight": 1425
+  },
+  {
+    "slug": "wide-sky-low-shore",
+    "key": "wide-sky-shore",
+    "cropBounds": [
+      14,
+      2,
+      1298,
+      1798
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1272,
+    "height": 1778,
+    "sourceWidth": 1300,
+    "sourceHeight": 1800
+  },
+  {
+    "slug": "watermelon",
+    "key": "watermelon-slices",
+    "cropBounds": [
+      2,
+      2,
+      1622,
+      1704
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1604,
+    "height": 1684,
+    "sourceWidth": 1624,
+    "sourceHeight": 1706
+  },
+  {
+    "slug": "grapes-on-the-vine",
+    "key": "grapes-on-the-vine",
+    "cropBounds": [
+      8,
+      2,
+      1555,
+      1918
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1531,
+    "height": 1896,
+    "sourceWidth": 1557,
+    "sourceHeight": 1920
+  },
+  {
+    "slug": "iced-lime",
+    "key": "iced-lime",
+    "cropBounds": [
+      3,
+      24,
+      1767,
+      1956
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1746,
+    "height": 1912,
+    "sourceWidth": 1770,
+    "sourceHeight": 1959
+  },
+  {
+    "slug": "limes",
+    "key": "limes",
+    "cropBounds": [
+      1,
+      1,
+      950,
+      694
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 939,
+    "height": 687,
+    "sourceWidth": 951,
+    "sourceHeight": 695
+  },
+  {
+    "slug": "cow-and-calf",
+    "key": "cow-and-calf",
+    "cropBounds": [
+      2,
+      2,
+      1371,
+      1798
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1355,
+    "height": 1778,
+    "sourceWidth": 1373,
+    "sourceHeight": 1800
+  },
+  {
+    "slug": "jetty-at-sunset",
+    "key": "jetty-at-sunset",
+    "cropBounds": [
+      2,
+      2,
+      1332,
+      1798
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1316,
+    "height": 1778,
+    "sourceWidth": 1334,
+    "sourceHeight": 1800
+  },
+  {
+    "slug": "river-through-pines",
+    "key": "river-through-pines",
+    "cropBounds": [
+      2,
+      2,
+      1568,
+      1918
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1550,
+    "height": 1896,
+    "sourceWidth": 1570,
+    "sourceHeight": 1920
+  },
+  {
+    "slug": "unbound",
+    "key": "unbound",
+    "cropBounds": [
+      3,
+      3,
+      1396,
+      1797
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1379,
+    "height": 1776,
+    "sourceWidth": 1399,
+    "sourceHeight": 1800
+  },
+  {
+    "slug": "avocado",
+    "key": "avocado-study",
+    "cropBounds": [
+      2,
+      2,
+      1134,
+      1515
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1120,
+    "height": 1497,
+    "sourceWidth": 1143,
+    "sourceHeight": 1517
+  },
+  {
+    "slug": "stag-in-the-mist",
+    "key": "stag-in-mist",
+    "cropBounds": [
+      2,
+      2,
+      1969,
+      1440
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1947,
+    "height": 1424,
+    "sourceWidth": 1971,
+    "sourceHeight": 1442
+  },
+  {
+    "slug": "garden-path",
+    "key": "garden-path",
+    "cropBounds": [
+      2,
+      2,
+      1918,
+      1432
+    ],
+    "extraInwardTrimPercent": 0.5,
+    "width": 1896,
+    "height": 1416,
+    "sourceWidth": 1920,
+    "sourceHeight": 1434
+  }
+]
