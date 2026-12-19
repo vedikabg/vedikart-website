@@ -10,6 +10,8 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { visibleArtworks, funFacts, getArtwork, isHiddenArtwork, availableNow } from "@/data/artworks";
 import { ReadMore } from "@/components/site/ReadMore";
+import { TwoNotebooks } from "@/components/site/TwoNotebooks";
+import { getNotebook } from "@/data/notebooks";
 import { WallPreview } from "@/components/site/WallPreview";
 import { parseSizeCm } from "@/lib/picker";
 import { getCollection } from "@/data/collections";
@@ -129,6 +131,7 @@ function Detail() {
           </section>
         );
       })()}
+      <TwoNotebooks entry={getNotebook(a.slug)} />
       <section className="mx-auto max-w-[1200px] px-5 pb-16 md:px-8">
         <h2 className="text-2xl md:text-3xl">{a.process?.length ? `Behind the scenes: ${a.title}` : "In the studio"}</h2>
         {a.process?.length ? null : <p className="mt-2 text-muted-foreground">How the paintings get made.</p>}
