@@ -10,7 +10,7 @@ export const Route = createFileRoute("/shipping")({
       <h2>Shipping</h2>
       <p>All work ships from {site.location}. {site.shippingNote} Prints are made to order and ship in {site.printTurnaround}. Originals ship with a certificate of authenticity. Shipping costs are confirmed before payment. [SHIPPING COSTS / CARRIERS]</p>
       <h2>Prices and payment</h2>
-      <p>Prices are in euros. [STATE WHETHER PRICES INCLUDE VAT, OR THAT NO VAT IS CHARGED UNDER § 19 UStG]. Payment details are sent with the order confirmation. [ACCEPTED PAYMENT METHODS]</p>
+      <p>The price of each work is confirmed in my reply to your enquiry, in euros. [STATE WHETHER PRICES INCLUDE VAT, OR THAT NO VAT IS CHARGED UNDER § 19 UStG]. Payment details are sent with the order confirmation. [ACCEPTED PAYMENT METHODS]</p>
       <h2>Right of withdrawal (prints and originals)</h2>
       <p>Consumers have the right to withdraw from the contract within 14 days without giving any reason. The withdrawal period is 14 days from the day you, or a third party named by you, take possession of the goods. To exercise it, inform us ([YOUR FULL NAME], [YOUR ADDRESS], {site.email}) by a clear statement (e.g. an email). We will refund all payments received, including standard delivery costs, within 14 days of receiving your withdrawal. You bear the direct cost of returning the goods. [ADD THE MODEL WITHDRAWAL FORM]</p>
       <h2>Commissions</h2>

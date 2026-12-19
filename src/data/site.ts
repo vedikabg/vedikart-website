@@ -12,6 +12,8 @@ export const site = {
   currency: "EUR",
   commissionWindow: "eight to fourteen weeks",
   replyWindow: "24 hours",
+  noObligation: "No obligation. I'll reply by email.",
+  sendingNote: "Sending, this can take a few seconds…",
   shippingNote: "Packed carefully, insured and shipped worldwide.",
   printTurnaround: "7–10 days",
   commissionsFrom: 250,
