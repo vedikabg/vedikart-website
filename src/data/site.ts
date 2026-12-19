@@ -1,7 +1,7 @@
 // Single place for studio-wide settings. Public enquiries do not display prices.
 export const site = {
   name: "Vedika",
-  wordmark: "VEDIKART STUDIO",
+  wordmark: "Vedikart Studio",
   tagline: "Painter · Physics Student · Dresden",
   title: "Vedika — Paintings from Dresden",
   description:

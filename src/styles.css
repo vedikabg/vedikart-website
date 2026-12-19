@@ -7,6 +7,7 @@
 @source "../src";
 @import "tw-animate-css";
 /* Self-hosted fonts (no request to Google; GDPR-friendly). Latin subset only. */
+@import "@fontsource/libre-caslon-display/latin-400.css";
 @import "@fontsource/dm-serif-display/latin-400.css";
 @import "@fontsource/dm-serif-display/latin-400-italic.css";
 @import "@fontsource/fira-sans/latin-300.css";
@@ -86,6 +87,7 @@
   --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "DM Serif Display", Georgia, serif;
   --font-logo: "Cormorant Garamond", Georgia, serif;
+  --font-wordmark: "Libre Caslon Display", Georgia, serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 

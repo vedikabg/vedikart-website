@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { footerNav, site } from "@/data/site";
+import { Logo } from "./Logo";
 
 const tap = "inline-flex min-h-11 items-center";
 
@@ -8,7 +9,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border bg-blush/50">
       <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-12 md:grid-cols-[1fr_1.7fr] md:gap-10 md:px-8 md:py-14">
         <div className="text-sm">
-          <p className="font-logo text-2xl">{site.wordmark}</p>
+          <Logo markClassName="h-10 w-10" textClassName="text-2xl" />
           <p className="kicker mt-2">{site.tagline}</p>
           <ul className="mt-4">
             <li><a className={`link-arrow ${tap}`} href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram {site.instagram}</a></li>

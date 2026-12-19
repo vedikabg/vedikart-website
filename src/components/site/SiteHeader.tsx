@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { nav, site } from "@/data/site";
+import { nav } from "@/data/site";
+import { Logo } from "./Logo";
 
 const linkClass = "inline-flex min-h-11 items-center border-b border-transparent text-foreground/80 transition-colors hover:text-foreground";
 const activeClass = "!border-foreground text-foreground";
@@ -11,8 +12,8 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 md:h-24 md:px-8">
-        <Link to="/" className="inline-flex min-h-11 items-center whitespace-nowrap font-logo text-base font-light uppercase tracking-[0.08em] text-foreground min-[360px]:text-lg min-[360px]:tracking-[0.12em] md:text-2xl" aria-label={`${site.wordmark} — home`}>
-          {site.wordmark}
+        <Link to="/" className="inline-flex min-h-11 items-center whitespace-nowrap" aria-label="Vedikart Studio — home">
+          <Logo markClassName="h-8 w-8 md:h-11 md:w-11" textClassName="text-[1.35rem] md:text-[1.8rem]" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-sm">

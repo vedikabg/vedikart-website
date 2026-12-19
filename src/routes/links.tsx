@@ -4,6 +4,7 @@ import { getArtwork } from "@/data/artworks";
 import { site } from "@/data/site";
 import { img } from "@/lib/images";
 import { seo } from "@/lib/seo";
+import { Logo } from "@/components/site/Logo";
 
 // Landing page for the Instagram bio link: one painting, a few big buttons, nothing else.
 export const Route = createFileRoute("/links")({
@@ -34,7 +35,7 @@ function Links() {
   const latest = getArtwork(latestSlug);
   return (
     <section className="mx-auto max-w-md px-5 pt-10 pb-20">
-      <p className="kicker text-center">{site.wordmark}</p>
+      <div className="flex justify-center"><Logo markClassName="h-12 w-12" textClassName="text-3xl" /></div>
       <h1 className="mt-3 text-center font-display text-3xl">Hi, I'm Vedika.</h1>
       <p className="mt-2 text-center text-muted-foreground">An artist living in Dresden.</p>
       {latest ? (
