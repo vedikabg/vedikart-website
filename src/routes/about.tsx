@@ -19,7 +19,7 @@ function About() {
           <h1 className="mt-4 text-5xl md:text-6xl">Hi, I'm Vedika.</h1>
           <p className="mt-6 text-lg leading-relaxed">I'm an artist living in Dresden, and I study physics.</p>
           <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
-            <p>I'm drawn to light on water, magnolias, tide pools, still life and landscape: subjects that reward patience and close looking. My work comes from the same instinct that takes me to cosmology: a need to look closely at things that feel larger than a single moment.</p>
+            <p>I'm drawn to light on water, magnolias, tide pools, still life and landscape: subjects that reward patience and close looking. My work comes from the same instinct that takes me to physics: a need to look closely at things that feel larger than a single moment.</p>
             <p className="font-display text-xl text-foreground">“Painting is where my curiosity takes a physical form.”</p>
           </div>
         </div>

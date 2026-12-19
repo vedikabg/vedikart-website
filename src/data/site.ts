@@ -2,7 +2,7 @@
 export const site = {
   name: "Vedika",
   wordmark: "VEDIKART STUDIO",
-  tagline: "Painter · Cosmology Student · Dresden",
+  tagline: "Painter · Physics Student · Dresden",
   title: "Vedika — Paintings from Dresden",
   description:
     "Original paintings, prints and commissions by Vedika — watercolour, oil, acrylic, charcoal and coloured pencil — from a small studio in Dresden.",
@@ -20,9 +20,9 @@ export const site = {
   instagramUrl: "https://instagram.com/vedika.artstudio",
   location: "Dresden, Germany",
   trustLine: "Ships from Dresden, Germany · insured · certificate of authenticity included with originals",
-  bio: "Vedika is a visual artist and master's student in astrophysics at TU Dresden. Her paintings move across watercolour, oil, acrylic, charcoal and coloured pencil — whatever the subject asks for. She is drawn to light on water, magnolias, tide pools, still life and landscape: subjects that reward patience and close looking.",
+  bio: "Vedika is a visual artist and master's student in physics at TU Dresden. Her paintings move across watercolour, oil, acrylic, charcoal and coloured pencil — whatever the subject asks for. She is drawn to light on water, magnolias, tide pools, still life and landscape: subjects that reward patience and close looking.",
   statement:
-    "My work comes from the same instinct that takes me to cosmology: a need to look closely at things that feel larger than a single moment. I paint to find out what a material can do — how water moves pigment, how oil holds depth, how charcoal carries weight. Each work is part of figuring that out.",
+    "My work comes from the same instinct that takes me to physics: a need to look closely at things that feel larger than a single moment. I paint to find out what a material can do — how water moves pigment, how oil holds depth, how charcoal carries weight. Each work is part of figuring that out.",
   philosophy:
     "I do not want to be fixed to one medium or one subject. Watercolour can stay fluid; oil can hold depth; charcoal carries emotion; pencil rewards patience. I move between them because each one shows something the others cannot.",
 };

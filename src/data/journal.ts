@@ -12,9 +12,7 @@ export interface Post { slug: string; title: string; date: string; excerpt: stri
 
 /** "What I'm up to right now" — replace the bracketed placeholders. */
 export const now: string[] = [
-  "[Studying: …]",
-  "[Painting: …]",
-  "[Reading / listening: …]",
+  // One short line each, e.g. "Painting: a new magnolia". The box stays hidden while this is empty.
 ];
 
 export const posts: Post[] = [
@@ -27,7 +25,7 @@ export const posts: Post[] = [
     tags: ["new work", "acrylic"],
     body: `I have a new painting to share: The Light I Almost Missed. It's a lone figure at the edge of a glowing opening, with fluid reds, teals and whites swirling overhead like a nebula.
 
-I poured and layered acrylic in deep red, teal and white to build an arch of light around a small black silhouette, standing on a dark reflective ground and looking into the glow. [EDIT: a sentence in your own words about what this painting means to you.] It's available now - enquire if you would like it.`,
+I poured and layered acrylic in deep red, teal and white to build an arch of light around a small black silhouette, standing on a dark reflective ground and looking into the glow. It's available now. Enquire if you would like it.`,
   },
 ];
 

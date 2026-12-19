@@ -35,6 +35,8 @@ jobs:
             git commit -m "Add painting photos downloaded from Lovable"
             git push
           fi
+      - name: Make small WebP copies of the photos
+        run: node scripts/make-variants.mjs
       - name: Test
         run: npm test
       - name: Build

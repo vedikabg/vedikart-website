@@ -15,12 +15,12 @@ function Journal() {
     <>
       <PageIntro kicker="Journal" title="Notes from the studio" />
       <div className="mx-auto max-w-[720px] px-5">
-        <aside className="border border-border bg-card/60 p-6">
+        {now.length ? (<aside className="mb-14 border border-border bg-card/60 p-6">
           <p className="kicker">Now</p>
           <h2 className="mt-2 text-xl">What I'm up to right now</h2>
           <ul className="mt-4 space-y-1 text-muted-foreground">{now.map((l) => <li key={l}>{l}</li>)}</ul>
-        </aside>
-        <ul className="mt-14 divide-y divide-border">
+        </aside>) : null}
+        <ul className="divide-y divide-border">
           {list.map((p) => (
             <li key={p.slug} className="py-10 first:pt-0">
               <Link to="/journal/$slug" params={{ slug: p.slug }} className="group grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">

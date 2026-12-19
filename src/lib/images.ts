@@ -1,5 +1,10 @@
 import { imageDimensions } from "@/data/image-dimensions";
 
+// Smaller WebP copies made by scripts/make-variants.mjs (missing during a first local run is fine).
+const variantFiles = import.meta.glob("../data/image-variants.json", { eager: true, import: "default" }) as Record<string, Record<string, number[]>>;
+const variants: Record<string, number[]> = Object.values(variantFiles)[0] ?? {};
+const DEFAULT_SIZES = "(min-width: 1024px) 50vw, 100vw";
+
 // Painting photos live as plain .jpg files next to their old Lovable *.asset.json pointers.
 // scripts/fetch-images.mjs downloads any that are missing before a build.
 const files = import.meta.glob("../assets/**/*.jpg", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
@@ -7,13 +12,18 @@ const mods: Record<string, { url: string }> = {};
 for (const [path, url] of Object.entries(files)) mods[path.replace(/\.jpg$/, ".jpg.asset.json")] = { url };
 
 const byKey: Record<string, string> = {};
-const dimensionsByUrl: Record<string, { width: number; height: number }> = {};
+type ImgAttrs = { width: number; height: number; srcSet?: string; sizes?: string };
+const dimensionsByUrl: Record<string, ImgAttrs> = {};
 for (const [path, mod] of Object.entries(mods)) {
   const key = path.split("/").pop()?.replace(".jpg.asset.json", "");
   if (key) {
     byKey[key] = mod.url;
     const dimensions = imageDimensions[key];
-    if (dimensions) dimensionsByUrl[mod.url] = dimensions;
+    const widths = variants[key];
+    const srcSet = widths?.length
+      ? [...widths.map((w) => `/img/${key}-${w}.webp ${w}w`), ...(dimensions ? [`${mod.url} ${dimensions.width}w`] : [])].join(", ")
+      : undefined;
+    if (dimensions) dimensionsByUrl[mod.url] = srcSet ? { ...dimensions, srcSet, sizes: DEFAULT_SIZES } : dimensions;
   }
 }
 
@@ -30,7 +40,8 @@ export function img(key: string): string {
   return byKey[key] ?? placeholder(key);
 }
 
-export function imageSize(src: string) {
+/** width/height (and, when available, a srcSet of smaller WebP copies) to spread onto an <img>. */
+export function imageSize(src: string): ImgAttrs | undefined {
   return dimensionsByUrl[src];
 }
 
