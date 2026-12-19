@@ -118,9 +118,15 @@ export function EnquiryForm({
         <label>Leave empty<input name="hp_field" tabIndex={-1} autoComplete="off" /></label>
       </div>
       {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" size="lg" disabled={status === "sending"} className="h-12 rounded-none px-8">
-        {status === "sending" ? "Sending…" : submitLabel}
-      </Button>
+      <div className="space-y-2">
+        <Button type="submit" size="lg" disabled={status === "sending"} aria-describedby={`${type}-submit-note`} className="h-12 rounded-none px-8">
+          {status === "sending" ? "Sending…" : submitLabel}
+        </Button>
+        {/* The first send can be slow (the form service wakes up), so say so while it works. */}
+        <p id={`${type}-submit-note`} aria-live="polite" className="text-xs text-muted-foreground">
+          {status === "sending" ? site.sendingNote : site.noObligation}
+        </p>
+      </div>
     </form>
   );
 }

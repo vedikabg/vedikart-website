@@ -13,25 +13,23 @@ export const Route = createFileRoute("/commissions")({
 });
 
 const steps = [
-  ["Tell me your idea", "Share the room, the feeling, any references and a budget range."],
-  ["Agree the direction", "Sketches and colour notes, and a fixed price before any work begins."],
-  ["Making it", "Progress images along the way, so changes can happen before it ships."],
-  ["Delivery", "Packed carefully, insured and shipped — with a certificate of authenticity."],
+  ["Tell me your idea", "The room, the feeling, any references and a budget range."],
+  ["Agree the direction", "Sketches, colour notes and a fixed quote before I start."],
+  ["Making it", "I send progress photos as I paint."],
+  ["Delivery", "Packed carefully, insured and shipped, with a certificate of authenticity."],
 ] as const;
 
 const faq = [
-  ["How much does a commission cost?", "Every commission is quoted as a fixed figure before work begins - no surprises later. Tell me your idea and budget and I will send a quote."],
+  ["How much does it cost?", "I send a fixed quote based on your idea and budget. It doesn't change later."],
   ["How long does it take?", `Usually ${site.commissionWindow} from the agreed direction.`],
-  ["Can you copy a photograph?", "Yes — though ideally the painting moves beyond it, so it becomes more than a reproduction of the photo."],
-  ["What if it doesn't work in the room?", "Progress images are shared throughout, which allows changes before the work is shipped."],
-  ["Do you ship internationally?", "Yes. Paper works travel flat; canvases are shipped stretched in a battened crate."],
+  ["What if it doesn't work in the room?", "You see progress photos while I paint, so we can change it before it ships."],
 ] as const;
 
 function Commissions() {
   return (
     <>
       <PageIntro kicker="Commissions" title="A work made for one room.">
-        Someone brings a wall, a memory, a feeling they cannot quite name — and the piece is made from scratch for exactly that.
+        Bring me a wall, a memory or a feeling, and I paint a piece for exactly that.
       </PageIntro>
       <section className="mx-auto max-w-6xl px-5 md:px-8">
         <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -55,7 +53,7 @@ function Commissions() {
       <section className="bg-blush/70 py-20" id="enquire">
         <div className="mx-auto max-w-2xl px-5">
           <h2 className="text-3xl">Start a commission</h2>
-          <p className="mt-3 text-muted-foreground">Replies within {site.replyWindow}.</p>
+          <p className="mt-3 text-muted-foreground">I reply within {site.replyWindow}.</p>
           <div className="mt-8">
             <EnquiryForm
               type="commission"
@@ -66,7 +64,7 @@ function Commissions() {
                 <>
                   <Field id="c-type" label="Type of work">
                     <select id="c-type" name="d_type" className={selectClass} defaultValue="Original painting">
-                      {["Original painting", "Watercolour on paper", "Oil or acrylic on canvas", "Coloured pencil study", "Not sure — advise me"].map((o) => <option key={o}>{o}</option>)}
+                      {["Original painting", "Watercolour on paper", "Oil or acrylic on canvas", "Coloured pencil study", "Not sure, advise me"].map((o) => <option key={o}>{o}</option>)}
                     </select>
                   </Field>
                   <div className="grid gap-5 sm:grid-cols-2">
