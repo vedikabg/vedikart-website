@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { artAlt } from "@/components/site/Art";
+import { HomeSelection } from "@/components/site/HomeSelection";
 import { visibleArtworks, getArtwork, featuredSlug } from "@/data/artworks";
 import { formatDate, latestPosts } from "@/data/journal";
 import { site } from "@/data/site";
 import { img, imageSize } from "@/lib/images";
 import { seo } from "@/lib/seo";
-
 
 export const Route = createFileRoute("/")({
   head: () => seo({ title: "Original Paintings from Dresden, Prints & Commissions | Vedika", fullTitle: true, description: "Original paintings, fine-art prints and commissions by Vedika, an artist living in Dresden who studies physics. Watercolour, oil and acrylic, shipped worldwide.", path: "/" }),
@@ -18,7 +18,7 @@ function Home() {
   return (
     <>
       {/* Intro section — kicker and name on one line */}
-      <section className="mx-auto max-w-[720px] px-6 pb-8 pt-12 md:px-8 md:pb-12 md:pt-20">
+      <section className="mx-auto max-w-[720px] px-6 pb-8 pt-10 md:px-8 md:pb-12 md:pt-20">
         <h1 className="mb-6 font-serif text-4xl font-light italic leading-none tracking-tight text-foreground md:text-6xl">
           Vedika
           <span className="ml-4 align-middle font-sans text-sm font-normal uppercase not-italic tracking-[0.22em] text-muted-foreground">
@@ -29,12 +29,12 @@ function Home() {
         <p className="max-w-md text-sm leading-relaxed text-foreground/70">
           I study the universe by day. By night, I paint magnolias, tide pools and water. Both feel like the same obsession.
         </p>
-        <div className="mt-8">
+        <div className="mt-6 md:mt-8">
           <Link
             to="/work"
-            className="inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.18em] text-foreground underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center bg-primary px-8 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
-            View the work →
+            See the paintings
           </Link>
         </div>
       </section>
@@ -48,7 +48,7 @@ function Home() {
             alt={artAlt(hero)}
             loading="eager"
             fetchPriority="high"
-            className="block w-full bg-muted"
+            className="block h-auto w-full bg-muted md:mx-auto md:max-h-[85vh] md:w-auto md:max-w-full"
           />
           <p className="px-6 pt-3 text-xs uppercase tracking-[0.18em] text-muted-foreground md:px-0">
             {hero.title} — {hero.medium ?? "Oil on canvas"}
@@ -56,41 +56,8 @@ function Home() {
         </div>
       </section>
 
-      {/* All visible paintings — masonry columns, natural ratios, no cropping */}
-      <section className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24">
-        <div className="columns-2 gap-x-4 md:columns-3 md:gap-x-6 lg:columns-4">
-          {visibleArtworks()
-            .filter((a) => a.slug !== hero.slug)
-            .map((a) => (
-              <Link
-                key={a.slug}
-                to="/work/$slug"
-                params={{ slug: a.slug }}
-                className="group mb-4 block break-inside-avoid md:mb-6"
-              >
-                <img
-                  src={img(a.image)}
-                  {...imageSize(img(a.image))}
-                  alt={artAlt(a)}
-                  loading="lazy"
-                  className="w-full transition-opacity duration-300 group-hover:opacity-90"
-                />
-                <p className="mt-2 text-[0.8rem] font-medium leading-snug text-foreground">{a.title}</p>
-                <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground">
-                  {a.medium ?? a.category}
-                </p>
-              </Link>
-            ))}
-        </div>
-        <div className="mt-14 text-center">
-          <Link
-            to="/work"
-            className="inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.18em] text-foreground underline-offset-4 hover:underline"
-          >
-            View all work →
-          </Link>
-        </div>
-      </section>
+      {/* A curated few — the full set lives on /work */}
+      <HomeSelection heroSlug={hero.slug} />
 
       {/* Studio glimpse — small strip with landscape photo */}
       <section className="mx-auto max-w-[1200px] px-5 py-10 md:px-8 md:py-16">
@@ -115,8 +82,7 @@ function Home() {
               This is where it starts.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">
-              A cup of tea, a jar of brushes, something worth looking at. Most paintings begin as a problem: what
-              does this light actually do? The studio is where that question gets answered slowly.
+              A cup of tea, a jar of brushes, something worth looking at.
             </p>
             <Link
               to="/about"

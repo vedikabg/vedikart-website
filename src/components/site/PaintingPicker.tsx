@@ -33,14 +33,14 @@ export function PaintingPicker({ title = "Find a painting for you" }: { title?: 
   return (
     <section aria-label={title} className="border border-border bg-card/60 p-5 md:p-8">
       <h2 className="text-2xl md:text-3xl">{title}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Tap a few — the picks change instantly.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Tap a few. The picks change instantly.</p>
       <div className="mt-6 space-y-3">
         <Row label="Mood" options={MOODS} value={c.mood} onChange={(v) => set("mood", v)} />
         <Row label="Space" options={SPACES} value={c.space} onChange={(v) => set("space", v)} />
       </div>
-      {any ? <button type="button" onClick={() => setC({})} className="mt-4 text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Clear</button> : null}
+      {any ? <button type="button" onClick={() => setC({})} className="mt-4 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground">Clear</button> : null}
       <div className="mt-8" aria-live="polite">
-        {!isExact ? <p className="mb-6 text-sm text-muted-foreground">No exact match — here are the closest.</p> : null}
+        {!isExact ? <p className="mb-6 text-sm text-muted-foreground">No exact match, so here are the closest.</p> : null}
         <GalleryRows works={results} group={false} landscapeHeight={220} uprightHeight={220} />
       </div>
     </section>
