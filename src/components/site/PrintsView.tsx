@@ -33,13 +33,13 @@ function PrintItem({ p, flip, onOrder }: { p: Print; flip: boolean; onOrder: (p:
           <legend className="text-sm font-medium">Size / option</legend>
           <div className="mt-3 grid gap-2">
             {p.options.map((x, i) => (
-              <label key={x.label} className={`flex cursor-pointer items-center justify-between gap-4 border px-4 py-3 text-sm ${i === opt ? "border-foreground bg-card" : "border-border"}`}>
-                <span className="flex items-center gap-3"><input type="radio" name={`opt-${p.slug}`} checked={i === opt} onChange={() => setOpt(i)} className="accent-accent" />{x.label}</span>
+              <label key={x.label} className={`flex min-h-11 cursor-pointer items-center justify-between gap-4 border px-4 py-3 text-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ring ${i === opt ? "border-foreground bg-card" : "border-border"}`}>
+                <span className="flex items-center gap-3"><input type="radio" name={`opt-${p.slug}`} checked={i === opt} onChange={() => setOpt(i)} className="size-4 accent-accent" />{x.label}</span>
               </label>
             ))}
           </div>
         </fieldset>
-        <Button size="lg" className="mt-6 rounded-none px-8" onClick={() => onOrder(p, o.label)}>Enquire about this print</Button>
+        <Button size="lg" className="mt-6 w-full rounded-none px-8 sm:w-auto" onClick={() => onOrder(p, o.label)}>Enquire about this print</Button>
         <p className="mt-3 text-xs text-muted-foreground">Made to order · ships in {site.printTurnaround} · 14-day right of withdrawal</p>
       </div>
     </article>
@@ -57,7 +57,7 @@ export function PrintsView() {
       </div>
       <section className="mt-[72px] bg-blush/70 py-20 md:mt-[120px]">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <p className="kicker">How they are made</p>
+          <h2 className="kicker">How they are made</h2>
           <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {made.map(([t, d]) => <li key={t} className="border-t border-foreground/30 pt-5"><h3 className="text-xl">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></li>)}
           </ul>

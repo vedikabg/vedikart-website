@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MatImage, PageIntro } from "@/components/site/Art";
+import { MatImage, PageIntro, coverAlt } from "@/components/site/Art";
 import { formatDate, now, sortedPosts } from "@/data/journal";
 import { img } from "@/lib/images";
 import { seo } from "@/lib/seo";
@@ -29,7 +29,7 @@ function Journal() {
                   <h2 className="mt-2 text-2xl group-hover:text-accent md:text-3xl">{p.title}</h2>
                   <p className="mt-2 text-muted-foreground">{p.excerpt}</p>
                 </div>
-                {p.cover ? <MatImage src={img(p.cover)} alt="" className="w-fit" imgClassName="h-32 w-auto" /> : null}
+                {p.cover ? <MatImage src={img(p.cover)} alt={coverAlt(p.cover, p.title)} className="w-fit max-w-full" imgClassName="h-32 w-auto max-w-full" /> : null}
               </Link>
             </li>
           ))}

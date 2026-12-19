@@ -16,7 +16,7 @@ export const Route = createFileRoute("/collections/")({
               <div className={`flex justify-center ${i % 2 ? "md:order-2" : ""}`}><MatImage src={img(c.cover)} alt={`Cover of the ${c.title} collection`} priority={i < 2} className="w-fit max-w-full transition-[translate,box-shadow] duration-300 group-hover:-translate-y-0.5 group-hover:shadow-mat-hover" imgClassName="h-auto max-h-[460px] w-auto max-w-full" /></div>
               <div>
                 <p className="kicker">{c.number ? `${c.number} · ` : ""}{countIn(c.slug)} works</p>
-                <h2 className="mt-3 text-4xl group-hover:text-accent">{c.title}</h2>
+                <h2 className="mt-3 text-3xl group-hover:text-accent md:text-4xl">{c.title}</h2>
                 <p className="mt-4 text-lg text-muted-foreground">{c.summary}</p>
                 <div className="mt-6"><ThumbRow works={worksIn(c.slug).filter((w) => w.image !== c.cover).slice(0, 3)} /></div>
                 <span className="link-arrow mt-6 inline-block">View collection →</span>

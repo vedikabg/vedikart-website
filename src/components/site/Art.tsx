@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { type CSSProperties, type ReactNode } from "react";
-import { visibleArtworks, funFacts, type Artwork } from "@/data/artworks";
+import { artworks, visibleArtworks, funFacts, type Artwork } from "@/data/artworks";
 import { groupRows, imageRatio } from "@/lib/gallery";
 import { img, imageSize } from "@/lib/images";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,6 @@ export function MatImage({ src, alt, priority, className, imgClassName }: { src:
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
-       
         className={cn("block h-auto w-full bg-muted", imgClassName)}
       />
     </div>
@@ -30,12 +29,18 @@ export function artAlt(a: Artwork) {
   return `${a.title}, ${a.medium.toLowerCase()} by Vedika, ${a.year}`;
 }
 
-function Caption({ a }: { a: Artwork }) {
+/** Alt text for a journal cover: the painting's own alt when the cover is one of her paintings. */
+export function coverAlt(cover: string, postTitle: string) {
+  const a = artworks.find((w) => w.image === cover || w.slug === cover);
+  return a ? artAlt(a) : `Image for the post ${postTitle}`;
+}
+
+function Caption({ a, titleAs: Title = "h3" }: { a: Artwork; titleAs?: "h2" | "h3" }) {
   const fact = funFacts[a.slug];
   return (
     <div className="mt-4 space-y-0.5">
-      <h3 className="font-display text-xl italic leading-snug">{a.title}</h3>
-      {a.process?.length ? <p className="kicker !text-[0.6rem] text-accent">Behind the scenes</p> : null}
+      <Title className="font-display text-xl italic leading-snug">{a.title}</Title>
+      {a.process?.length ? <p className="kicker !text-accent">Behind the scenes</p> : null}
       <p className="text-sm text-muted-foreground">{a.medium.split(" on ")[0]} · {a.year}</p>
       {fact ? <p className="text-sm text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:hidden">{fact}</p> : null}
     </div>
@@ -46,8 +51,10 @@ function Caption({ a }: { a: Artwork }) {
  * Orientation-grouped justified rows: every frame in a row shares one image height.
  * Full rows fill the width (flex-grow = ratio, basis = mat padding); short rows sit centred at the target height.
  */
-export function GalleryRows({ works, priorityCount = 0, captions = true, group = true, landscapeHeight = 300, uprightHeight = 340, className }: {
-  works: Artwork[]; priorityCount?: number; captions?: boolean; group?: boolean; landscapeHeight?: number; uprightHeight?: number; className?: string;
+export function GalleryRows({ works, priorityCount = 0, captions = true, group = true, landscapeHeight = 300, uprightHeight = 340, titleAs = "h3", className }: {
+  works: Artwork[]; priorityCount?: number; captions?: boolean; group?: boolean; landscapeHeight?: number; uprightHeight?: number;
+  /** Heading level for painting titles: "h2" when the gallery sits straight under the page's h1. */
+  titleAs?: "h2" | "h3"; className?: string;
 }) {
   const visible = visibleArtworks(works);
   const groups = group ? groupRows(visible) : [{ kind: "upright" as const, rows: visible.length ? [visible] : [], perRow: visible.length }];
@@ -77,7 +84,7 @@ export function GalleryRows({ works, priorityCount = 0, captions = true, group =
                       )}
                     >
                       <MatImage src={img(a.image)} alt={artAlt(a)} priority={i < priorityCount} className="transition-[translate,box-shadow] duration-300 group-hover:-translate-y-0.5 group-hover:shadow-mat-hover" />
-                      {captions ? <Caption a={a} /> : <p className="mt-3 font-display text-sm italic">{a.title}, {a.year}</p>}
+                      {captions ? <Caption a={a} titleAs={titleAs} /> : <p className="mt-3 font-display text-sm italic">{a.title}, {a.year}</p>}
                     </Link>
                   );
                 })}
