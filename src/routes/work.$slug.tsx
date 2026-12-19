@@ -5,6 +5,7 @@ import { pickRelated } from "@/lib/related";
 import { ZoomIn } from "lucide-react";
 import { GalleryRows, MatImage, artAlt } from "@/components/site/Art";
 import { StickyEnquire } from "@/components/site/StickyEnquire";
+import { HowBuyingWorks } from "@/components/site/HowBuyingWorks";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -135,7 +136,7 @@ function Detail() {
       <section className="mx-auto max-w-[1200px] px-5 pb-16 md:px-8">
         <h2 className="text-2xl md:text-3xl">{a.process?.length ? `Behind the scenes: ${a.title}` : "In the studio"}</h2>
         {a.process?.length ? null : <p className="mt-2 text-muted-foreground">How the paintings get made.</p>}
-        <ul className="mt-6 flex gap-6 overflow-x-auto pb-2">
+        <ul className="scroll-fade-x mt-6 flex gap-6 overflow-x-auto pb-2">
           {(a.process?.length ? a.process : studio).map((ph) => (
             <li key={ph.image} className="shrink-0">
               <button type="button" onClick={() => setProc(ph)} className="block cursor-zoom-in text-left" aria-label={`Enlarge: ${ph.caption}`}>
@@ -145,13 +146,13 @@ function Detail() {
             </li>
           ))}
         </ul>
-        <Link to="/commissions" className="link-arrow mt-6 inline-block text-sm">Want progress photos of your own commission? I send them along the way →</Link>
+        <Link to="/commissions" className="link-arrow mt-6 inline-flex min-h-11 items-center text-sm">Want progress photos of your own commission? I send them along the way →</Link>
       </section>
       {more.length ? (
         <section className="mx-auto max-w-[1200px] px-5 pb-[72px] md:px-8 md:pb-[120px]">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-3xl md:text-4xl">You might also like</h2>
-            <button type="button" onClick={() => setSeed((n) => n + 1)} className="text-sm underline underline-offset-4 hover:text-accent">Shuffle</button>
+            <button type="button" onClick={() => setSeed((n) => n + 1)} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-accent">Shuffle</button>
           </div>
           <GalleryRows works={more} group={false} uprightHeight={getOrientation(more[0]!) === "landscape" ? 220 : 300} className="mt-10" />
         </section>
@@ -167,7 +168,7 @@ function Detail() {
         <section className="scroll-mt-28 bg-blush/70 pt-16 pb-28 md:pb-16" id="enquire">
           <div className="mx-auto max-w-2xl px-5">
             <h2 className="text-3xl">{forSale ? "Want to buy this one?" : "Interested in this painting?"}</h2>
-            <p className="mt-3 text-muted-foreground">I reply within {site.replyWindow} with shipping and payment details.</p>
+            <HowBuyingWorks className="mt-6" />
             <div className="mt-8">
               <EnquiryForm type="artwork" artwork={a.title} submitLabel="Send enquiry" defaultMessage={`I'm interested in "${a.title}" (${a.year}).`} />
             </div>

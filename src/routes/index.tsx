@@ -26,7 +26,7 @@ function Home() {
           </span>
           <span className="sr-only"> — original paintings from Dresden</span>
         </h1>
-        <p className="max-w-md text-sm leading-relaxed text-foreground/70">
+        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
           I study the universe by day. By night, I paint magnolias, tide pools and water. Both feel like the same obsession.
         </p>
         <div className="mt-6 md:mt-8">
@@ -81,7 +81,7 @@ function Home() {
             <p className="mt-4 text-xl font-serif font-light italic leading-snug text-foreground md:text-2xl">
               This is where it starts.
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               A cup of tea, a jar of brushes, something worth looking at.
             </p>
             <Link
@@ -97,7 +97,7 @@ function Home() {
       {latestPosts(2).length ? (
         <section className="border-t border-border bg-card/50 py-[72px] md:py-[120px]">
           <div className="mx-auto max-w-5xl px-5 md:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="kicker">From the journal</p><h2 className="mt-3 text-3xl">What I'm up to</h2></div><Link to="/journal" className="link-arrow">All posts →</Link></div>
+            <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="kicker">From the journal</p><h2 className="mt-3 text-3xl">What I'm up to</h2></div><Link to="/journal" className="link-arrow inline-flex min-h-11 items-center">All posts →</Link></div>
             <ul className="mt-10 grid gap-10 md:grid-cols-2">
               {latestPosts(2).map((p) => (
                 <li key={p.slug}><Link to="/journal/$slug" params={{ slug: p.slug }} className="group block"><p className="kicker">{formatDate(p.date)}</p><h3 className="mt-2 text-2xl group-hover:text-accent">{p.title}</h3><p className="mt-2 text-muted-foreground">{p.excerpt}</p></Link></li>
