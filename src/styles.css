@@ -138,7 +138,13 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
   body {
+    /* Safety net for phones: nothing may push the page sideways. `clip` keeps position: sticky working. */
+    overflow-x: clip;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -156,7 +162,7 @@
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    *:not(.scroll-fade-x), *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 }
 
@@ -189,3 +195,28 @@
   &:hover { text-decoration-color: currentColor; }
 }
 
+
+/*
+ * Horizontally scrolling rows: a soft fade at the right edge says "there is more".
+ * Scroll-driven, so the fade only shows while the row overflows and disappears at the end.
+ * Browsers without scroll timelines simply show no fade.
+ */
+@property --scroll-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes scroll-fade-x {
+  from { --scroll-fade: 2.5rem; }
+  95% { --scroll-fade: 2.5rem; }
+  to { --scroll-fade: 0px; }
+}
+@utility scroll-fade-x {
+  overscroll-behavior-x: contain;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--scroll-fade)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--scroll-fade)), transparent);
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-fade-x linear both;
+    animation-timeline: scroll(self inline);
+  }
+}

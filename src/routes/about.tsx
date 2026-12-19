@@ -16,7 +16,7 @@ function About() {
         <MatImage src={img("vedika-about-first-color")} alt="Portrait of Vedika" priority className="mx-auto max-w-md" />
         <div>
           <p className="kicker">{site.tagline}</p>
-          <h1 className="mt-4 text-5xl md:text-6xl">Hi, I'm Vedika.</h1>
+          <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl">Hi, I'm Vedika.</h1>
           <p className="mt-6 text-lg leading-relaxed">I'm an artist living in Dresden, and I study physics.</p>
           <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
             <p>I'm drawn to light on water, magnolias, tide pools, still life and landscape: subjects that reward patience and close looking. My work comes from the same instinct that takes me to physics: a need to look closely at things that feel larger than a single moment.</p>
@@ -30,14 +30,14 @@ function About() {
           <div>
             <h2 className="text-3xl md:text-4xl">Find one for your wall.</h2>
             <p className="mt-4 text-lg text-muted-foreground">Browse the originals, order a fine-art print, or commission something made for a specific wall.</p>
-            <div className="mt-8 flex flex-wrap gap-6">
-              <Link to="/work" className="link-arrow">See the paintings →</Link>
-              <Link to="/commissions" className="link-arrow">Commission a painting →</Link>
+            <div className="mt-6 flex flex-wrap gap-x-6">
+              <Link to="/work" className="link-arrow inline-flex min-h-11 items-center">See the paintings →</Link>
+              <Link to="/commissions" className="link-arrow inline-flex min-h-11 items-center">Commission a painting →</Link>
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-sm">
             {/* Wall background — warm off-white like a hallway wall */}
-            <div className="relative overflow-hidden rounded-sm bg-[#e8e0d5] px-10 pb-14 pt-12 shadow-inner">
+            <div className="relative overflow-hidden rounded-sm bg-[#e8e0d5] px-8 pb-12 pt-10 shadow-inner sm:px-10 sm:pb-14 sm:pt-12">
               {/* Subtle wall texture gradient */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#d4c9bb]/40 via-transparent to-[#d4c9bb]/20" />
               {/* Shadow cast by painting onto wall */}

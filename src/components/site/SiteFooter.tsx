@@ -1,22 +1,26 @@
 import { Link } from "@tanstack/react-router";
 import { footerNav, site } from "@/data/site";
 
+const tap = "inline-flex min-h-11 items-center";
+
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border bg-blush/50">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 md:grid-cols-[1fr_1.7fr] md:px-8">
-        <div className="space-y-2 text-sm">
+      <div className="mx-auto grid max-w-[1200px] gap-8 px-5 py-12 md:grid-cols-[1fr_1.7fr] md:gap-10 md:px-8 md:py-14">
+        <div className="text-sm">
           <p className="font-logo text-2xl">{site.wordmark}</p>
-          <p className="kicker">{site.tagline}</p>
-          <p className="pt-3"><a className="link-arrow" href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram {site.instagram}</a></p>
-          <p><a className="link-arrow" href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p className="text-muted-foreground">Based in {site.location}</p>
+          <p className="kicker mt-2">{site.tagline}</p>
+          <ul className="mt-4">
+            <li><a className={`link-arrow ${tap}`} href={site.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram {site.instagram}</a></li>
+            <li><a className={`link-arrow ${tap} [overflow-wrap:anywhere]`} href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+          <p className="mt-1 text-muted-foreground">Based in {site.location}</p>
         </div>
-        <div className="space-y-3 md:self-center">
+        <div className="space-y-4 border-t border-border/70 pt-6 md:space-y-3 md:self-center md:border-0 md:pt-0">
           {footerNav.map((row) => (
             <nav key={row.title} aria-label={row.title}>
-              <ul className={row.title === "Legal" ? "flex flex-wrap gap-x-5 text-xs text-muted-foreground" : "flex flex-wrap gap-x-6 text-sm"}>
-                {row.links.map((n) => <li key={n.to}><Link to={n.to} className="inline-flex min-h-11 items-center hover:text-accent">{n.label}</Link></li>)}
+              <ul className={row.title === "Legal" ? "flex flex-wrap gap-x-5 text-xs text-muted-foreground" : "grid grid-cols-3 gap-x-4 text-sm sm:flex sm:flex-wrap sm:gap-x-6"}>
+                {row.links.map((n) => <li key={n.to}><Link to={n.to} className={`${tap} hover:text-accent`}>{n.label}</Link></li>)}
               </ul>
             </nav>
           ))}

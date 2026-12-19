@@ -17,7 +17,7 @@ export const Route = createFileRoute("/collections/$slug")({
     return seo({ title: c.title, description: c.summary, path: `/collections/${c.slug}`, image: img(c.cover) });
   },
   component: Detail,
-  notFoundComponent: () => <div className="px-5 py-32 text-center"><h1 className="text-4xl">Collection not found</h1><Link to="/collections" className="link-arrow mt-6 inline-block">All collections →</Link></div>,
+  notFoundComponent: () => <div className="px-5 py-32 text-center"><h1 className="text-4xl">Collection not found</h1><Link to="/collections" className="link-arrow mt-6 inline-flex min-h-11 items-center">All collections →</Link></div>,
   errorComponent: () => <div className="px-5 py-32 text-center">This collection could not be loaded.</div>,
 });
 
@@ -32,7 +32,7 @@ function Detail() {
         <ReadMore short={<p>{c.summary}</p>}><p className="font-display text-xl text-foreground">{c.statement}</p></ReadMore>
       </PageIntro>
       <div className="mx-auto max-w-[1200px] px-5 pb-8 md:px-8">
-        <GalleryRows works={works} priorityCount={3} />
+        <GalleryRows works={works} priorityCount={3} titleAs="h2" />
       </div>
     </>
   );
