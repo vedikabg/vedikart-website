@@ -15,22 +15,22 @@ export const homeSlugs = [
   "stag-in-the-mist",
 ];
 
-export function homeSelection(heroSlug: string): Artwork[] {
-  return pick(homeSlugs).filter((a) => a.slug !== heroSlug);
+export function homeSelection(heroSlug: string, exclude: readonly string[] = []): Artwork[] {
+  return pick(homeSlugs).filter((a) => a.slug !== heroSlug && !exclude.includes(a.slug));
 }
 
 /** Masonry columns, natural ratios, never cropped. */
-export function HomeSelection({ heroSlug }: { heroSlug: string }) {
+export function HomeSelection({ heroSlug, exclude = [] }: { heroSlug: string; exclude?: readonly string[] }) {
   return (
-    <section aria-labelledby="home-selection" className="mx-auto max-w-[1200px] px-5 py-16 md:px-8 md:py-24">
+    <section aria-labelledby="home-selection" className="mx-auto max-w-[1200px] px-5 pb-16 pt-8 md:px-8 md:pb-24">
       <h2 id="home-selection" className="sr-only">A few paintings</h2>
-      <div className="columns-2 gap-x-4 md:columns-3 md:gap-x-6 lg:columns-4">
-        {homeSelection(heroSlug).map((a) => (
+      <div className="columns-1 gap-x-6 sm:columns-2 lg:columns-3">
+        {homeSelection(heroSlug, exclude).map((a) => (
           <Link
             key={a.slug}
             to="/work/$slug"
             params={{ slug: a.slug }}
-            className="group mb-4 block break-inside-avoid md:mb-6"
+            className="group mb-10 block break-inside-avoid"
           >
             <img
               src={img(a.image)}
@@ -39,8 +39,8 @@ export function HomeSelection({ heroSlug }: { heroSlug: string }) {
               loading="lazy"
               className="w-full transition-opacity duration-300 group-hover:opacity-90"
             />
-            <p className="mt-2 text-[0.8rem] font-medium leading-snug text-foreground">{a.title}</p>
-            <p className="text-xs uppercase tracking-[0.1em] text-muted-foreground">{a.medium ?? a.category}</p>
+            <p className="mt-3 font-display text-lg italic leading-snug text-foreground">{a.title}</p>
+            <p className="text-sm text-muted-foreground">{[a.medium, a.size, a.year].filter(Boolean).join(", ")}</p>
           </Link>
         ))}
       </div>

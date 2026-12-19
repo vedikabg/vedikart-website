@@ -25,10 +25,9 @@ describe("home page calls to action", () => {
     expect(labels.length).toBeGreaterThan(3);
     expect(new Set(labels).size).toBe(labels.length);
   });
-  it("has one primary button to the paintings and keeps the studio line short", () => {
-    expect(labels).toContain("see the paintings");
+  it("opens with the painting, no slogan or intro paragraph", () => {
+    expect(labels).toContain("see all paintings");
+    expect(src).not.toContain("I study the universe");
     expect(src).not.toContain("View the work");
-    expect(src).toMatch(/A cup of tea, a jar of brushes, something worth looking at\.\s*<\/p>/);
-    expect(src).not.toContain("Most paintings begin as a problem");
   });
 });

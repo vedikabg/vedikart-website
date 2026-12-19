@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { artAlt } from "@/components/site/Art";
 import { HomeSelection } from "@/components/site/HomeSelection";
-import { visibleArtworks, getArtwork, featuredSlug } from "@/data/artworks";
+import { HowBuyingWorks } from "@/components/site/HowBuyingWorks";
+import { availableNow, featuredSlug, getArtwork, pick, visibleArtworks, type Artwork } from "@/data/artworks";
 import { formatDate, latestPosts } from "@/data/journal";
-import { site } from "@/data/site";
 import { img, imageSize } from "@/lib/images";
+import { artworkDescriptionLine } from "@/lib/pricing";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -12,98 +13,111 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+const label = "font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground";
+const textLink = "inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.16em] text-foreground underline-offset-8 hover:underline";
+
 function Home() {
   const hero = getArtwork(featuredSlug) ?? visibleArtworks()[0];
   if (!hero) return null;
+  const available = pick(availableNow).filter((a) => a.slug !== hero.slug);
   return (
     <>
-      {/* Intro: heading for search engines only; visitors see the painting and one button */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-6 pt-8 md:px-8 md:pb-8 md:pt-12">
-        <h1 className="sr-only">Vedika — original paintings from Dresden</h1>
-        <Link
-          to="/work"
-          className="inline-flex min-h-11 items-center bg-primary px-8 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-        >
-          See the paintings
-        </Link>
-      </section>
+      <h1 className="sr-only">Vedika — original paintings from Dresden</h1>
 
-      {/* Featured painting — full width, uncropped, no overlay */}
-      <section className="w-full">
-        <div className="mx-auto max-w-[1200px] px-0 md:px-8">
+      {/* Hero: one painting, whole, with breathing room. No slogan. */}
+      <section className="mx-auto max-w-[1200px] px-5 pt-6 md:px-8 md:pt-14">
+        <Link to="/work/$slug" params={{ slug: hero.slug }} className="group block">
           <img
             src={img(hero.image)}
             {...imageSize(img(hero.image))}
             alt={artAlt(hero)}
             loading="eager"
             fetchPriority="high"
-            className="block h-auto w-full bg-muted md:mx-auto md:max-h-[85vh] md:w-auto md:max-w-full"
+            className="mx-auto block h-auto max-h-[78vh] max-h-[78dvh] w-auto max-w-full bg-muted shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_32px_-12px_rgba(0,0,0,0.25)]"
           />
-          <p className="px-6 pt-3 text-xs uppercase tracking-[0.18em] text-muted-foreground md:px-0">
-            {hero.title} — {hero.medium ?? "Oil on canvas"}
+        </Link>
+        <div className="mx-auto mt-4 flex max-w-[900px] flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <p className="text-sm text-muted-foreground">
+            <span className="font-display italic text-foreground">{hero.title}</span> · {hero.medium}, {hero.year}
           </p>
+          <Link to="/work" className={textLink}>See all paintings →</Link>
         </div>
       </section>
 
-      {/* A curated few — the full set lives on /work */}
-      <HomeSelection heroSlug={hero.slug} />
-
-      {/* Studio glimpse — small strip with landscape photo */}
-      <section className="mx-auto max-w-[1200px] px-5 py-10 md:px-8 md:py-16">
-        <div className="flex flex-col gap-8 border-t border-border pt-10 md:flex-row md:items-start md:gap-14 md:pt-14">
-          <div className="w-full flex-shrink-0 md:w-72">
-            <div className="aspect-video overflow-hidden bg-muted">
-              <img
-                src={img("vedika-studio-pink-painting")}
-                width={1178}
-                height={662}
-                alt="Vedika painting in her studio"
-                loading="lazy"
-                className="h-full w-full object-cover"
-              />
-            </div>
+      {/* Available now: the works she is ready to sell */}
+      {available.length ? (
+        <section aria-labelledby="available" className="mx-auto max-w-[1200px] px-5 pt-20 md:px-8 md:pt-32">
+          <div className="flex items-baseline justify-between gap-4 border-t border-border pt-6">
+            <h2 id="available" className={label}>Available now</h2>
           </div>
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
-              The studio
-            </p>
-            <p className="mt-4 text-xl font-serif font-light italic leading-snug text-foreground md:text-2xl">
-              This is where it starts.
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              A cup of tea, a jar of brushes, something worth looking at.
-            </p>
-            <Link
-              to="/about"
-              className="mt-6 inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.18em] text-foreground underline-offset-4 hover:underline"
-            >
-              Read more →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {latestPosts(2).length ? (
-        <section className="border-t border-border bg-card/50 py-[72px] md:py-[120px]">
-          <div className="mx-auto max-w-5xl px-5 md:px-8">
-            <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="kicker">From the journal</p><h2 className="mt-3 text-3xl">What I'm up to</h2></div><Link to="/journal" className="link-arrow inline-flex min-h-11 items-center">All posts →</Link></div>
-            <ul className="mt-10 grid gap-10 md:grid-cols-2">
-              {latestPosts(2).map((p) => (
-                <li key={p.slug}><Link to="/journal/$slug" params={{ slug: p.slug }} className="group block"><p className="kicker">{formatDate(p.date)}</p><h3 className="mt-2 text-2xl group-hover:text-accent">{p.title}</h3><p className="mt-2 text-muted-foreground">{p.excerpt}</p></Link></li>
-              ))}
-            </ul>
-          </div>
+          <ul className="mt-8 grid gap-10 sm:grid-cols-2 md:gap-14">
+            {available.map((a) => <AvailableCard key={a.slug} a={a} />)}
+          </ul>
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-3xl px-5 py-[72px] text-center md:py-[120px]">
-        <h2 className="text-3xl md:text-5xl">Take a painting home.</h2>
-        <p className="mt-5 text-muted-foreground">{site.shippingNote}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <Link to="/commissions" className="bg-primary px-10 py-4 text-sm font-medium text-primary-foreground hover:bg-primary/90">Commission a painting</Link>
-          <Link to="/prints" className="border border-foreground px-10 py-4 text-sm font-medium hover:bg-foreground hover:text-background">Shop prints</Link>
+      {/* A few more, natural proportions; the full set lives on /work */}
+      <div className="pt-6 md:pt-10">
+        <p className={`mx-auto max-w-[1200px] px-5 md:px-8 ${label} border-t border-border pt-6`}>More paintings</p>
+        <HomeSelection heroSlug={hero.slug} exclude={availableNow} />
+      </div>
+
+      {/* How buying works */}
+      <section className="bg-blush/60 py-14 md:py-20">
+        <div className="mx-auto max-w-[1000px] px-5 md:px-8">
+          <HowBuyingWorks />
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
+            <Link to="/commissions" className={textLink}>Commission a painting →</Link>
+            <Link to="/prints" className={textLink}>Prints →</Link>
+          </div>
         </div>
       </section>
+
+      {/* From the studio: latest journal posts */}
+      {latestPosts(2).length ? (
+        <section className="mx-auto max-w-[1000px] px-5 py-16 md:px-8 md:py-24">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className={label}>From the studio</h2>
+            <Link to="/journal" className={textLink}>Journal →</Link>
+          </div>
+          <ul className="mt-6 grid gap-8 md:grid-cols-2">
+            {latestPosts(2).map((p) => (
+              <li key={p.slug}>
+                <Link to="/journal/$slug" params={{ slug: p.slug }} className="group block">
+                  <p className="text-xs text-muted-foreground">{formatDate(p.date)}</p>
+                  <h3 className="mt-1 text-2xl group-hover:text-accent">{p.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{p.excerpt}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </>
+  );
+}
+
+function AvailableCard({ a }: { a: Artwork }) {
+  return (
+    <li>
+      <Link to="/work/$slug" params={{ slug: a.slug }} className="group block">
+        <div className="flex aspect-[4/5] items-center justify-center bg-card p-6 md:p-10">
+          <img
+            src={img(a.image)}
+            {...imageSize(img(a.image))}
+            alt={artAlt(a)}
+            loading="lazy"
+            className="block h-auto max-h-full w-auto max-w-full shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_-12px_rgba(0,0,0,0.25)] transition-transform duration-500 group-hover:scale-[1.01]"
+          />
+        </div>
+        <div className="mt-4 flex items-baseline justify-between gap-4">
+          <div>
+            <h3 className="font-display text-2xl italic">{a.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{artworkDescriptionLine(a).replace(/\.$/, "")}</p>
+          </div>
+          <span className="shrink-0 text-sm font-medium underline-offset-4 group-hover:underline">Enquire to buy →</span>
+        </div>
+      </Link>
+    </li>
   );
 }
