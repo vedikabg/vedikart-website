@@ -7,7 +7,6 @@
 @source "../src";
 @import "tw-animate-css";
 /* Self-hosted fonts (no request to Google; GDPR-friendly). Latin subset only. */
-@import "@fontsource/libre-caslon-display/latin-400.css";
 @import "@fontsource/dm-serif-display/latin-400.css";
 @import "@fontsource/dm-serif-display/latin-400-italic.css";
 @import "@fontsource/fira-sans/latin-300.css";

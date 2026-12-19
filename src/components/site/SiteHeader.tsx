@@ -13,7 +13,7 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 md:h-24 md:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center whitespace-nowrap" aria-label="Vedikart Studio — home">
-          <Logo markClassName="h-8 w-8 md:h-11 md:w-11" textClassName="text-[1.35rem] md:text-[1.8rem]" />
+          <Logo markClassName="h-8 w-8 md:h-11 md:w-11" textClassName="h-[1.45rem] md:h-[1.95rem]" />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-sm">
