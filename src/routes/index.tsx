@@ -17,26 +17,15 @@ function Home() {
   if (!hero) return null;
   return (
     <>
-      {/* Intro section — kicker and name on one line */}
-      <section className="mx-auto max-w-[720px] px-6 pb-8 pt-10 md:px-8 md:pb-12 md:pt-20">
-        <h1 className="mb-6 font-serif text-4xl font-light italic leading-none tracking-tight text-foreground md:text-6xl">
-          Vedika
-          <span className="ml-4 align-middle font-sans text-sm font-normal uppercase not-italic tracking-[0.22em] text-muted-foreground">
-            Dresden
-          </span>
-          <span className="sr-only"> — original paintings from Dresden</span>
-        </h1>
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-          I study the universe by day. By night, I paint magnolias, tide pools and water. Both feel like the same obsession.
-        </p>
-        <div className="mt-6 md:mt-8">
-          <Link
-            to="/work"
-            className="inline-flex min-h-11 items-center bg-primary px-8 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
-          >
-            See the paintings
-          </Link>
-        </div>
+      {/* Intro: heading for search engines only; visitors see the painting and one button */}
+      <section className="mx-auto max-w-[1200px] px-6 pb-6 pt-8 md:px-8 md:pb-8 md:pt-12">
+        <h1 className="sr-only">Vedika — original paintings from Dresden</h1>
+        <Link
+          to="/work"
+          className="inline-flex min-h-11 items-center bg-primary px-8 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+        >
+          See the paintings
+        </Link>
       </section>
 
       {/* Featured painting — full width, uncropped, no overlay */}
