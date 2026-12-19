@@ -16,8 +16,6 @@ export const site = {
   printTurnaround: "7–10 days",
   commissionsFrom: 250,
   email: "vedikartstudio@gmail.com",
-  // Public Web3Forms access key (safe to publish): enquiries are emailed to the address it was created with.
-  formAccessKey: "",
   instagram: "@vedika.artstudio",
   instagramUrl: "https://instagram.com/vedika.artstudio",
   location: "Dresden, Germany",

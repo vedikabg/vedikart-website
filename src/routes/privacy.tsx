@@ -12,7 +12,7 @@ export const Route = createFileRoute("/privacy")({
       <h2>2. Enquiry and order forms</h2>
       <p>When you send a message, artwork enquiry, print order request or commission enquiry, your name, email address, message and the details you enter are sent to me by email to answer your request and, where relevant, to prepare a contract (Art. 6(1)(b) GDPR). Data is kept for as long as needed to handle your request and to meet statutory retention duties (e.g. 6–10 years for commercial records), then deleted.</p>
       <h2>3. Hosting and form delivery</h2>
-      <p>The website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit, GitHub processes technical data such as your IP address to deliver the pages and keep them secure (Art. 6(1)(f) GDPR). Form messages are delivered to my inbox by Web3Forms and received in Google Gmail; your details are not stored on this website. No cookies and no tracking or analytics tools are used.</p>
+      <p>The website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit, GitHub processes technical data such as your IP address to deliver the pages and keep them secure (Art. 6(1)(f) GDPR). Form messages are delivered to my inbox by FormSubmit and received in Google Gmail; your details are not stored on this website. No cookies and no tracking or analytics tools are used.</p>
       <h2>4. Fonts</h2>
       <p>Fonts are hosted on this website itself. No data is sent to Google or any other font provider.</p>
       <h2>5. Instagram and email links</h2>
