@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { homeSelection, homeSlugs } from "@/components/site/HomeSelection";
 import { availableNow, featuredSlug, getArtwork } from "@/data/artworks";
+import { nav } from "@/data/site";
 
 describe("home page selection", () => {
   it("shows about eight visible paintings and never the hero", () => {
@@ -29,5 +30,28 @@ describe("home page calls to action", () => {
     expect(labels).toContain("see all paintings");
     expect(src).not.toContain("I study the universe");
     expect(src).not.toContain("View the work");
+  });
+});
+
+describe("portfolio-first presentation", () => {
+  it("uses a single curated selection instead of a sales-first home page", () => {
+    const home = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
+    expect(home).toContain("<HomeSelection heroSlug={hero.slug} />");
+    expect(home).not.toContain("HowBuyingWorks");
+    expect(home).not.toContain("Enquire to buy");
+  });
+  it("has a compact main navigation and keeps gallery controls non-commercial", () => {
+    expect(nav.map((n) => n.label)).toEqual(["Portfolio", "About", "Contact"]);
+    const gallery = readFileSync(resolve(process.cwd(), "src/routes/work.index.tsx"), "utf8");
+    expect(gallery).not.toContain("ShopToggle");
+    expect(gallery).not.toContain("PaintingPicker");
+    expect(gallery).toContain('aria-label="Filter by medium"');
+  });
+  it("does not display commission budget tiers or print ordering language", () => {
+    const commission = readFileSync(resolve(process.cwd(), "src/routes/commissions.tsx"), "utf8");
+    const prints = readFileSync(resolve(process.cwd(), "src/components/site/PrintsView.tsx"), "utf8");
+    expect(commission).not.toContain("€");
+    expect(prints).not.toContain("Send order request");
+    expect(prints).toContain('submitLabel="Send enquiry"');
   });
 });

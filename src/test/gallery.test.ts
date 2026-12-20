@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { chunkSizes, getOrientation, groupRows, orientationOf } from "@/lib/gallery";
-import { artworks } from "@/data/artworks";
+import { chunkSizes, getOrientation, groupRows, orientationOf, portfolioNeighbours } from "@/lib/gallery";
+import { artworks, visibleArtworks } from "@/data/artworks";
 
 describe("gallery orientation", () => {
   it("classifies by width/height thresholds", () => {
@@ -18,5 +18,18 @@ describe("gallery orientation", () => {
     expect(chunkSizes(4, 3)).toEqual([2, 2]);
     expect(chunkSizes(7, 3)).toEqual([3, 2, 2]);
     expect(chunkSizes(3, 2)).toEqual([2, 1]);
+  });
+});
+
+describe("portfolio detail navigation", () => {
+  it("uses the same order as the gallery and never links to hidden works", () => {
+    const ordered = groupRows(visibleArtworks().filter((a) => a.status !== "archive")).flatMap((g) => g.rows.flat());
+    for (let i = 0; i < ordered.length; i++) {
+      const current = ordered[i]!;
+      const { previous, next } = portfolioNeighbours(current.slug, artworks);
+      expect(previous?.slug).toBe(ordered[i - 1]?.slug);
+      expect(next?.slug).toBe(ordered[i + 1]?.slug);
+    }
+    expect(portfolioNeighbours("forest-stream", artworks)).toEqual({ previous: undefined, next: undefined });
   });
 });

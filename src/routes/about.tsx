@@ -28,10 +28,11 @@ function About() {
       <section className="mt-24 bg-blush/70 py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1.3fr_1fr] md:px-8">
           <div>
-            <h2 className="text-3xl md:text-4xl">Find one for your wall.</h2>
-            <p className="mt-4 text-lg text-muted-foreground">Browse the originals, order a fine-art print, or commission something made for a specific wall.</p>
+            <h2 className="text-3xl md:text-4xl">Explore my work.</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Browse my paintings, enquire about prints, or commission a piece.</p>
             <div className="mt-6 flex flex-wrap gap-x-6">
               <Link to="/work" className="link-arrow inline-flex min-h-11 items-center">See the paintings →</Link>
+              <Link to="/prints" className="link-arrow inline-flex min-h-11 items-center">Enquire about prints →</Link>
               <Link to="/commissions" className="link-arrow inline-flex min-h-11 items-center">Commission a painting →</Link>
             </div>
           </div>

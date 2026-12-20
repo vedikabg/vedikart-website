@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { artAlt } from "@/components/site/Art";
-import { pick, type Artwork } from "@/data/artworks";
+import { availableNow, pick, type Artwork } from "@/data/artworks";
 import { img, imageSize } from "@/lib/images";
 
-/** Curated home-page selection: available-now paintings first, then strong others. The hero is skipped. */
+/** Curated home-page selection; the featured hero is skipped to avoid repetition. */
 export const homeSlugs = [
   "sunset-tide",
   "the-light-i-almost-missed",
@@ -19,37 +19,41 @@ export function homeSelection(heroSlug: string, exclude: readonly string[] = [])
   return pick(homeSlugs).filter((a) => a.slug !== heroSlug && !exclude.includes(a.slug));
 }
 
-/** Masonry columns, natural ratios, never cropped. */
-export function HomeSelection({ heroSlug, exclude = [] }: { heroSlug: string; exclude?: readonly string[] }) {
+/** Natural-proportion gallery columns; every work is shown whole. */
+export function HomeSelection({ heroSlug }: { heroSlug: string }) {
   return (
-    <section aria-labelledby="home-selection" className="mx-auto max-w-[1200px] px-5 pb-16 pt-8 md:px-8 md:pb-24">
-      <h2 id="home-selection" className="sr-only">A few paintings</h2>
-      <div className="columns-1 gap-x-6 sm:columns-2 lg:columns-3">
-        {homeSelection(heroSlug, exclude).map((a) => (
-          <Link
-            key={a.slug}
-            to="/work/$slug"
-            params={{ slug: a.slug }}
-            className="group mb-10 block break-inside-avoid"
-          >
-            <img
-              src={img(a.image)}
-              {...imageSize(img(a.image))}
-              alt={artAlt(a)}
-              loading="lazy"
-              className="w-full transition-opacity duration-300 group-hover:opacity-90"
-            />
-            <p className="mt-3 font-display text-lg italic leading-snug text-foreground">{a.title}</p>
-            <p className="text-sm text-muted-foreground">{[a.medium, a.size, a.year].filter(Boolean).join(", ")}</p>
-          </Link>
-        ))}
+    <section aria-labelledby="home-selection" className="mx-auto max-w-[1200px] px-5 pb-16 pt-16 md:px-8 md:pb-24 md:pt-24">
+      <h2 id="home-selection" className="mb-8 text-3xl md:mb-12 md:text-4xl">Selected paintings</h2>
+      <div className="columns-1 gap-x-8 sm:columns-2 lg:gap-x-16">
+        {homeSelection(heroSlug).map((a) => {
+          const src = img(a.image);
+          return (
+            <Link
+              key={a.slug}
+              to="/work/$slug"
+              params={{ slug: a.slug }}
+              className="group mb-12 block break-inside-avoid md:mb-16"
+            >
+              <img
+                src={src}
+                {...imageSize(src)}
+                alt={artAlt(a)}
+                loading="lazy"
+                className="block h-auto w-full shadow-mat transition-opacity duration-300 group-hover:opacity-90"
+              />
+              <h3 className="mt-4 font-display text-xl italic leading-snug text-foreground">{a.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{[a.medium, a.size, a.year].filter(Boolean).join(" · ")}</p>
+              {availableNow.includes(a.slug) ? <p className="mt-1 text-xs text-accent">Available now</p> : null}
+            </Link>
+          );
+        })}
       </div>
-      <div className="mt-14 text-center">
+      <div className="mt-6 text-center">
         <Link
           to="/work"
-          className="inline-flex min-h-11 items-center text-sm font-medium uppercase tracking-[0.18em] text-foreground underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 items-center border-b border-foreground text-sm font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
         >
-          View all paintings →
+          Explore the full portfolio →
         </Link>
       </div>
     </section>

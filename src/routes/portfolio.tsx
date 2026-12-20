@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { GalleryRows, MatImage, PageIntro, artAlt } from "@/components/site/Art";
 import { Button } from "@/components/ui/button";
@@ -26,16 +26,6 @@ function Portfolio() {
     if (el && child) el.scrollTo({ left: child.offsetLeft - el.offsetLeft - 20, behavior: "smooth" });
   };
   const scroll = (d: number) => go(cur + d);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (t && /INPUT|TEXTAREA|SELECT/.test(t.tagName)) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
   const onScroll = () => {
     const el = ref.current;
     if (!el) return;
@@ -49,7 +39,7 @@ function Portfolio() {
       <PageIntro kicker="Strip view" title="The work, up close." />
       <section aria-label="Highlights" className="relative">
         <div className="mx-auto mb-4 flex max-w-7xl items-center justify-end gap-2 px-5 md:px-8">
-          <p className="mr-auto text-sm tabular-nums text-muted-foreground" aria-live="polite">{cur + 1} / {list.length} <span className="ml-3 hidden md:inline">Use ← → keys</span></p>
+          <p className="mr-auto text-sm tabular-nums text-muted-foreground" aria-live="polite">{cur + 1} / {list.length} <span className="ml-3 hidden md:inline">Focus the strip to use ← → keys</span></p>
           <Button variant="outline" size="icon" onClick={() => scroll(-1)} aria-label="Scroll left" title="Scroll left"><ArrowLeft className="size-4" /></Button>
           <Button variant="outline" size="icon" onClick={() => scroll(1)} aria-label="Scroll right" title="Scroll right"><ArrowRight className="size-4" /></Button>
         </div>
@@ -57,6 +47,12 @@ function Portfolio() {
           ref={ref}
           onScroll={onScroll}
           tabIndex={0}
+          aria-label="Highlighted paintings"
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget) return;
+            if (e.key === "ArrowRight") { e.preventDefault(); scroll(1); }
+            if (e.key === "ArrowLeft") { e.preventDefault(); scroll(-1); }
+          }}
           className="flex snap-x snap-mandatory scroll-px-5 md:scroll-px-8 items-start gap-8 overflow-x-auto px-5 pb-6 md:px-8 cursor-grab active:cursor-grabbing"
           onPointerDown={(e) => { if (e.pointerType === "mouse" && ref.current) drag.current = { x: e.clientX, left: ref.current.scrollLeft }; }}
           onPointerMove={(e) => { if (drag.current && ref.current) ref.current.scrollLeft = drag.current.left - (e.clientX - drag.current.x); }}

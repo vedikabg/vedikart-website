@@ -1,5 +1,5 @@
 import { imageDimensions } from "@/data/image-dimensions";
-import type { Artwork } from "@/data/artworks";
+import { visibleArtworks, type Artwork } from "@/data/artworks";
 
 export type Orientation = "landscape" | "portrait" | "square";
 
@@ -42,4 +42,12 @@ export function groupRows<T extends Pick<Artwork, "image">>(works: T[]): Gallery
     out.push({ kind, rows, perRow });
   }
   return out;
+}
+
+/** Follow the same order as the unfiltered public portfolio, excluding hidden or archived works. */
+export function portfolioNeighbours(slug: string, works: Artwork[] = visibleArtworks()) {
+  const ordered = groupRows(visibleArtworks(works).filter((a) => a.status !== "archive")).flatMap((g) => g.rows.flat());
+  const index = ordered.findIndex((a) => a.slug === slug);
+  if (index < 0) return { previous: undefined, next: undefined };
+  return { previous: ordered[index - 1], next: ordered[index + 1] };
 }

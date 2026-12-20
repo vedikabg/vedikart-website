@@ -30,13 +30,12 @@ export const site = {
 };
 
 export const nav = [
-  { to: "/work", label: "Paintings" },
-  { to: "/commissions", label: "Commissions" },
-  { to: "/journal", label: "Journal" },
+  { to: "/work", label: "Portfolio" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ] as const;
 
 export const footerNav = [
-  { title: "Explore", links: [{ to: "/work", label: "Paintings" }, { to: "/prints", label: "Prints" }, { to: "/commissions", label: "Commissions" }, { to: "/journal", label: "Journal" }, { to: "/about", label: "About" }, { to: "/contact", label: "Contact" }] },
+  { title: "Explore", links: [{ to: "/work", label: "Portfolio" }, { to: "/prints", label: "Prints" }, { to: "/commissions", label: "Commissions" }, { to: "/journal", label: "Journal" }, { to: "/about", label: "About" }, { to: "/contact", label: "Contact" }] },
   { title: "Legal", links: [{ to: "/impressum", label: "Impressum" }, { to: "/privacy", label: "Privacy" }, { to: "/shipping", label: "Shipping & Returns" }] },
 ] as const;
