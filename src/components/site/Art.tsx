@@ -41,7 +41,7 @@ function Caption({ a, titleAs: Title = "h3" }: { a: Artwork; titleAs?: "h2" | "h
     <div className="mt-4 space-y-0.5">
       <Title className="font-display text-xl italic leading-snug">{a.title}</Title>
       {a.process?.length ? <p className="kicker !text-accent">Behind the scenes</p> : null}
-      <p className="text-sm text-muted-foreground">{a.medium.split(" on ")[0]} · {a.year}</p>
+      <p className="text-sm text-muted-foreground">{[a.medium.split(" on ")[0], a.size, a.year].filter(Boolean).join(" · ")}</p>
       {fact ? <p className="text-sm text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:hidden">{fact}</p> : null}
     </div>
   );

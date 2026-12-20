@@ -32,7 +32,7 @@ export const artworks: Artwork[] = [
     story: "A lone figure at the edge of a glowing opening, with fluid reds, teals and whites swirling overhead like a nebula.",
     description: "Poured and layered acrylic in deep red, teal and white forms an arch of light around a small black silhouette, who stands on a dark reflective ground looking into the glow.",
     process: [] },
-  { slug: "magnolia-nocturne", title: "Vesper", year: 2026, medium: "Oil on canvas", size: null, category: "Oil", collection: "atmospheres", price: null, status: "available", printable: false, image: "magnolia-study-color", themes: ["foliage"],
+  { slug: "magnolia-nocturne", title: "Vesper", year: 2026, medium: "Oil on canvas", size: "50 × 70 cm", category: "Oil", collection: "atmospheres", price: null, status: "available", printable: false, image: "magnolia-study-color", themes: ["foliage"],
     story: "A new study of magnolia blossoms, where luminous petals and deep foliage emerge against a richly layered blue ground.",
     description: "A contemporary floral study of magnolia blossoms and buds spreading across a deep blue ground, with softly modelled petals and a sweeping branch structure." },
   { slug: "sunset-tide", title: "Sunset Tide", year: 2026, medium: "Oil on canvas", size: null, category: "Oil", collection: "water-and-light", price: null, status: "available", printable: false, image: "sunset-tide", themes: ["water", "dusk"],
