@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chunkSizes, getOrientation, groupRows, orientationOf, portfolioNeighbours } from "@/lib/gallery";
+import { chunkSizes, getOrientation, groupRows, orientationOf, portfolioNeighbours, portfolioWorks } from "@/lib/gallery";
 import { artworks, visibleArtworks } from "@/data/artworks";
 
 describe("gallery orientation", () => {
@@ -22,8 +22,14 @@ describe("gallery orientation", () => {
 });
 
 describe("portfolio detail navigation", () => {
+  it("introduces more than the homepage feature in the first gallery row", () => {
+    const ordered = groupRows(portfolioWorks()).flatMap((g) => g.rows.flat());
+    expect(ordered.slice(0, 2).map((a) => a.slug)).toEqual(["leaf-canopy", "mangrove-at-dusk"]);
+    expect(ordered.some((a) => a.slug === "magnolia-nocturne")).toBe(true);
+    expect(ordered).toHaveLength(visibleArtworks().length);
+  });
   it("uses the same order as the gallery and never links to hidden works", () => {
-    const ordered = groupRows(visibleArtworks().filter((a) => a.status !== "archive")).flatMap((g) => g.rows.flat());
+    const ordered = groupRows(portfolioWorks()).flatMap((g) => g.rows.flat());
     for (let i = 0; i < ordered.length; i++) {
       const current = ordered[i]!;
       const { previous, next } = portfolioNeighbours(current.slug, artworks);

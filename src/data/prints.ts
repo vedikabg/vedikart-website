@@ -39,4 +39,4 @@ export const prints: Print[] = [
 
 export const visiblePrints = prints.filter((p) => !p.hidden && getArtwork(p.artwork));
 
-export const printSpec = "Giclée · archival pigment inks · Hahnemühle Photo Rag 308gsm · limited edition of 50 · signed & numbered on request · made to order";
+export const printSpec = "A selection of my paintings, reproduced on fine-art paper in limited editions of 50. Each print is made to order.";

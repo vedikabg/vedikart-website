@@ -21,7 +21,7 @@ export function homeSelection(heroSlug: string, exclude: readonly string[] = [])
 /** Natural-proportion gallery columns; every work is shown whole. */
 export function HomeSelection({ heroSlug }: { heroSlug: string }) {
   return (
-    <section aria-labelledby="home-selection" className="mx-auto max-w-[1200px] px-5 pb-16 pt-16 md:px-8 md:pb-24 md:pt-24">
+    <section aria-labelledby="home-selection" className="mx-auto max-w-[1200px] px-5 pb-12 pt-12 md:px-8 md:pb-24 md:pt-24">
       <h2 id="home-selection" className="mb-8 text-3xl md:mb-12 md:text-4xl">Selected paintings</h2>
       <div className="columns-1 gap-x-8 sm:columns-2 lg:gap-x-16">
         {homeSelection(heroSlug).map((a) => {
@@ -31,7 +31,7 @@ export function HomeSelection({ heroSlug }: { heroSlug: string }) {
               key={a.slug}
               to="/work/$slug"
               params={{ slug: a.slug }}
-              className="group mb-12 block break-inside-avoid md:mb-16"
+              className="group mb-8 block break-inside-avoid md:mb-16"
             >
               <img
                 src={src}

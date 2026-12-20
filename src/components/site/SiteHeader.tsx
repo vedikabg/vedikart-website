@@ -16,10 +16,10 @@ export function SiteHeader() {
           <Logo className="w-[172px] md:w-[203px]" />
         </Link>
         <nav aria-label="Main" className="w-full sm:w-auto">
-          <ul className="flex items-center justify-center gap-8 text-sm sm:justify-end md:gap-10">
+          <ul className="flex items-center justify-center gap-5 text-sm min-[375px]:gap-7 sm:justify-end sm:gap-8 md:gap-10">
             {nav.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className={linkClass} activeProps={{ className: activeClass }}>
+                <Link to={n.to} className={linkClass} activeOptions={{ exact: n.to === "/" }} activeProps={{ className: activeClass }}>
                   {n.label}
                 </Link>
               </li>

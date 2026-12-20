@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { GalleryRows } from "@/components/site/Art";
-import { visibleArtworks } from "@/data/artworks";
+import { portfolioWorks } from "@/lib/gallery";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +35,7 @@ function Chip({ active, children, search }: { active: boolean; children: string;
 
 function Work() {
   const { medium = "All" } = Route.useSearch();
-  const list = visibleArtworks().filter(
-    (a) => a.status !== "archive" && (medium === "All" || a.category === medium),
-  );
+  const list = portfolioWorks().filter((a) => medium === "All" || a.category === medium);
   return (
     <section className="mx-auto max-w-[1200px] px-5 pt-10 md:px-8 md:pt-16">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pb-6">
@@ -52,7 +50,7 @@ function Work() {
         </div>
         <p className="text-sm text-muted-foreground" aria-live="polite">{list.length} {list.length === 1 ? "work" : "works"}</p>
       </div>
-      <GalleryRows works={list} titleAs="h2" priorityCount={3} className="mt-10" />
+      <GalleryRows works={list} titleAs="h2" priorityCount={3} className="mt-7 md:mt-10" />
       {list.length === 0 ? <p className="py-20 text-center text-muted-foreground">No works match these filters.</p> : null}
     </section>
   );
