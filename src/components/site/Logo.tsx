@@ -1,4 +1,4 @@
-/** The artist's own wordmark and ink ring, using the supplied original image. */
+/** The artist's own wordmark and ink ring, vector-traced from the supplied original image. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <img
