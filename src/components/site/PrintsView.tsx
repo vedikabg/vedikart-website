@@ -21,15 +21,15 @@ function PrintItem({ p, flip, onOrder }: { p: Print; flip: boolean; onOrder: (p:
   const a = getArtwork(p.artwork);
   const [opt, setOpt] = useState(0);
   const o = p.options[opt];
-  if (!a || !o) return null;
+  if (!a) return null;
   return (
     <article id={p.slug} className="grid scroll-mt-24 items-center gap-10 md:grid-cols-2 md:gap-16">
       <div className={`flex justify-center ${flip ? "md:order-2" : ""}`}><MatImage src={img(a.image)} alt={`Print of ${artAlt(a)}`} className="w-fit max-w-full" imgClassName="h-auto max-h-[420px] w-auto max-w-full" /></div>
       <div>
         <p className="kicker">Giclée print · edition of 50</p>
         <h2 className="mt-3 text-3xl italic">{a.title}</h2>
-        <ReadMore className="mt-4 leading-relaxed text-muted-foreground" short={<p>{p.note.split(/(?<=[.—;]) /)[0]}</p>}><p>{p.note}</p></ReadMore>
-        <fieldset className="mt-6">
+        {p.options.length ? <ReadMore className="mt-4 leading-relaxed text-muted-foreground" short={<p>{p.note.split(/(?<=[.—;]) /)[0]}</p>}><p>{p.note}</p></ReadMore> : <p className="mt-4 leading-relaxed text-muted-foreground">{p.note}</p>}
+        {p.options.length > 0 ? <fieldset className="mt-6">
           <legend className="text-sm font-medium">Size / option</legend>
           <div className="mt-3 grid gap-2">
             {p.options.map((x, i) => (
@@ -38,8 +38,8 @@ function PrintItem({ p, flip, onOrder }: { p: Print; flip: boolean; onOrder: (p:
               </label>
             ))}
           </div>
-        </fieldset>
-        <Button size="lg" className="mt-6 w-full rounded-none px-8 sm:w-auto" onClick={() => onOrder(p, o.label)}>Enquire about this print</Button>
+        </fieldset> : <p className="mt-6 text-sm text-muted-foreground">Print sizes and formats by enquiry.</p>}
+        <Button size="lg" className="mt-6 w-full rounded-none px-8 sm:w-auto" onClick={() => onOrder(p, o?.label ?? "")}>Enquire about this print</Button>
         <p className="mt-3 text-xs text-muted-foreground">Made to order · ships in {site.printTurnaround} · 14-day right of withdrawal</p>
       </div>
     </article>
@@ -75,11 +75,17 @@ export function PrintsView() {
               submitLabel="Send enquiry"
               extra={
                 <>
-                  <Field id="print-option" label="Option">
-                    <select id="print-option" name="option" defaultValue={order.opt} className={selectClass}>
-                      {order.p.options.map((x) => <option key={x.label} value={x.label}>{x.label}</option>)}
-                    </select>
-                  </Field>
+                  {order.p.options.length ? (
+                    <Field id="print-option" label="Option">
+                      <select id="print-option" name="option" defaultValue={order.opt} className={selectClass}>
+                        {order.p.options.map((x) => <option key={x.label} value={x.label}>{x.label}</option>)}
+                      </select>
+                    </Field>
+                  ) : (
+                    <Field id="print-option" label="Preferred print size or format (optional)">
+                      <Input id="print-option" name="option" maxLength={200} className="bg-card" placeholder="Tell me the size or format you have in mind" />
+                    </Field>
+                  )}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field id="print-country" label="Shipping country"><Input id="print-country" name="d_shipping_country" required maxLength={80} autoComplete="country-name" className="bg-card" /></Field>
                     <Field id="print-qty" label="Quantity"><Input id="print-qty" name="d_quantity" type="number" min={1} max={10} defaultValue={1} className="bg-card" /></Field>

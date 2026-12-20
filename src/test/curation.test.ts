@@ -37,7 +37,14 @@ describe("public artwork curation", () => {
       expect(prints.some((p) => p.artwork === slug)).toBe(true);
       expect(visiblePrints.some((p) => p.artwork === slug)).toBe(false);
     }
-    expect(visiblePrints).toHaveLength(3);
+    expect(visiblePrints.map((p) => p.artwork)).toEqual(["magnolia-nocturne", "the-light-i-almost-missed", "sunset-tide", "cascade"]);
+    expect(visiblePrints.every((p) => getArtwork(p.artwork)?.printable)).toBe(true);
+    expect(visiblePrints.every((p) => p.options.length === 0)).toBe(true);
+    for (const slug of ["lime-slices", "leaf-canopy", "mangrove-at-dusk"]) {
+      expect(prints.find((p) => p.artwork === slug)?.hidden).toBe(true);
+      expect(visiblePrints.some((p) => p.artwork === slug)).toBe(false);
+      expect(getArtwork(slug)).toBeDefined();
+    }
   });
   it("lists only collections with at least two visible works", () => {
     expect(visibleCollections.map((c) => c.slug)).toEqual(["water-and-light", "table-studies", "atmospheres", "portraits-and-figures"]);

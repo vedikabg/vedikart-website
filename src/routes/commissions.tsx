@@ -21,7 +21,7 @@ const steps = [
 
 const faq = [
   ["How much does it cost?", "I send a fixed quote based on your idea before I start. It doesn't change later."],
-  ["How long does it take?", `Usually ${site.commissionWindow} from the agreed direction.`],
+  ["How long does it take?", `Typically ${site.commissionWindow} from the agreed direction, depending on the size and complexity of the painting.`],
   ["What if it doesn't work in the room?", "You see progress photos while I paint, so we can change it before it ships."],
 ] as const;
 
@@ -40,7 +40,7 @@ function Commissions() {
       </section>
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8">
         <p className="kicker">From the studio</p>
-        <GalleryRows works={pick(["coffee-between-continents", "unbound", "cow-and-calf"])} className="mt-10" />
+        <GalleryRows works={pick(["coffee-between-continents", "unbound", "cow-and-calf", "magnolia-nocturne", "river-through-pines"])} className="mt-10" />
       </section>
       <section className="mx-auto max-w-3xl px-5 pb-20">
         <h2 className="text-3xl">Questions</h2>
