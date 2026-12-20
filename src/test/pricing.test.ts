@@ -30,8 +30,8 @@ describe("prices", () => {
     expect(visibleArtworks().find((a) => a.title === "Sunset Tide")?.size).toBe("30 × 40 cm");
     expect(visibleArtworks().every((a) => a.size)).toBe(true);
   });
-  it("limits direct purchase enquiries to the three specified paintings", () => {
-    expect(availableNow).toEqual(["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed"]);
+  it("limits direct purchase enquiries to the four specified paintings", () => {
+    expect(availableNow).toEqual(["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed", "cascade"]);
   });
 });
 

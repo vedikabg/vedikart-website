@@ -113,7 +113,7 @@ export const artworks: Artwork[] = [
 ];
 
 export const featuredSlug = "magnolia-nocturne";
-export const availableNow = ["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed"];
+export const availableNow = ["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed", "cascade"];
 export const selectedSlugs = ["magnolia-nocturne", "the-light-i-almost-missed", "cascade", "leaf-canopy", "jetty-at-sunset"];
 
 export function visibleArtworks(list: Artwork[] = artworks): Artwork[] {

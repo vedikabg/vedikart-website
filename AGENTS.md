@@ -18,7 +18,7 @@ VEDIKART STUDIO, Vedika's art website, is live at https://vedikartstudio.com.
 - Light, warm cream look. Never a dark theme.
 - Show every painting WHOLE. Never crop it, and never use `object-cover` on an artwork.
 - No prices anywhere. Sales are by enquiry only.
-  - Sunset Tide, Vesper (slug `magnolia-nocturne`) and The Light I Almost Missed say "Available now / Enquire to buy".
+  - Sunset Tide, Vesper (slug `magnolia-nocturne`), The Light I Almost Missed and Cascade say "Available now / Enquire to buy".
   - All other paintings say "Enquire about this painting".
 - Few menu items and little text. No slogans or intro paragraphs on the home page.
 - Copy is in first person ("I"), with British spelling.

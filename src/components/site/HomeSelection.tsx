@@ -7,8 +7,8 @@ import { img, imageSize } from "@/lib/images";
 export const homeSlugs = [
   "sunset-tide",
   "the-light-i-almost-missed",
-  "coffee-between-continents",
   "cascade",
+  "coffee-between-continents",
   "leaf-canopy",
   "jetty-at-sunset",
   "stag-in-the-mist",
