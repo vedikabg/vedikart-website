@@ -28,14 +28,14 @@ export interface Artwork {
 }
 
 export const artworks: Artwork[] = [
-  { slug: "the-light-i-almost-missed", title: "The Light I Almost Missed", year: 2026, medium: "Acrylic on canvas", size: null, category: "Acrylic", collection: "atmospheres", price: null, status: "available", printable: false, image: "the-light-i-almost-missed", themes: [],
+  { slug: "the-light-i-almost-missed", title: "The Light I Almost Missed", year: 2026, medium: "Acrylic on canvas", size: "30 × 40 cm", category: "Acrylic", collection: "atmospheres", price: null, status: "available", printable: false, image: "the-light-i-almost-missed", themes: [],
     story: "A lone figure at the edge of a glowing opening, with fluid reds, teals and whites swirling overhead like a nebula.",
     description: "Poured and layered acrylic in deep red, teal and white forms an arch of light around a small black silhouette, who stands on a dark reflective ground looking into the glow.",
     process: [] },
   { slug: "magnolia-nocturne", title: "Vesper", year: 2026, medium: "Oil on canvas", size: "50 × 70 cm", category: "Oil", collection: "atmospheres", price: null, status: "available", printable: false, image: "magnolia-study-color", themes: ["foliage"],
     story: "A new study of magnolia blossoms, where luminous petals and deep foliage emerge against a richly layered blue ground.",
     description: "A contemporary floral study of magnolia blossoms and buds spreading across a deep blue ground, with softly modelled petals and a sweeping branch structure." },
-  { slug: "sunset-tide", title: "Sunset Tide", year: 2026, medium: "Oil on canvas", size: null, category: "Oil", collection: "water-and-light", price: null, status: "available", printable: false, image: "sunset-tide", themes: ["water", "dusk"],
+  { slug: "sunset-tide", title: "Sunset Tide", year: 2026, medium: "Oil on canvas", size: "30 × 40 cm", category: "Oil", collection: "water-and-light", price: null, status: "available", printable: false, image: "sunset-tide", themes: ["water", "dusk"],
     story: "A study of the last light spreading across moving water, from the bright horizon to the breaking waves at shore.",
     description: "A warm sunset seascape with layered clouds, a glowing reflection across the water and softly breaking waves along the shoreline." },
   { slug: "coffee-between-continents", title: "Coffee Between Continents", year: 2025, medium: "Oil on canvas", size: "100 × 70 cm", category: "Oil", collection: "atmospheres", price: 1400, status: "available", printable: false, image: "coffee-between-continents", themes: [],
