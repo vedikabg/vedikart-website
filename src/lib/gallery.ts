@@ -1,5 +1,5 @@
 import { imageDimensions } from "@/data/image-dimensions";
-import { visibleArtworks, type Artwork } from "@/data/artworks";
+import { featuredSlug, visibleArtworks, type Artwork } from "@/data/artworks";
 
 export type Orientation = "landscape" | "portrait" | "square";
 
@@ -44,9 +44,15 @@ export function groupRows<T extends Pick<Artwork, "image">>(works: T[]): Gallery
   return out;
 }
 
+/** Give other paintings the opening gallery positions; keep the homepage feature in the portfolio. */
+export function portfolioWorks(works: Artwork[] = visibleArtworks()) {
+  const visible = visibleArtworks(works).filter((a) => a.status !== "archive");
+  return [...visible.filter((a) => a.slug !== featuredSlug), ...visible.filter((a) => a.slug === featuredSlug)];
+}
+
 /** Follow the same order as the unfiltered public portfolio, excluding hidden or archived works. */
 export function portfolioNeighbours(slug: string, works: Artwork[] = visibleArtworks()) {
-  const ordered = groupRows(visibleArtworks(works).filter((a) => a.status !== "archive")).flatMap((g) => g.rows.flat());
+  const ordered = groupRows(portfolioWorks(works)).flatMap((g) => g.rows.flat());
   const index = ordered.findIndex((a) => a.slug === slug);
   if (index < 0) return { previous: undefined, next: undefined };
   return { previous: ordered[index - 1], next: ordered[index + 1] };

@@ -14,6 +14,8 @@ export default defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: true,
+        // Queries and fragments share one static file; avoid overwriting the full gallery.
+        filter: (page) => !/[?#]/.test(page.path),
         autoSubfolderIndex: true,
         failOnError: true,
       },

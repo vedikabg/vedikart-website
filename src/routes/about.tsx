@@ -1,11 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MatImage } from "@/components/site/Art";
-import { site } from "@/data/site";
 import { img, imageSize } from "@/lib/images";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => seo({ title: "About Vedika, Artist in Dresden", fullTitle: true, description: "I'm an artist living in Dresden, and I study physics. I paint light on water, magnolias and landscapes.", path: "/about" }),
+  head: () => seo({ title: "About Vedika, Artist in Dresden", fullTitle: true, description: "I'm Vedika, a painter and physics student exploring the world through colour, light and observation.", path: "/about" }),
   component: About,
 });
 
@@ -15,12 +14,12 @@ function About() {
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 md:grid-cols-2 md:px-8 md:pt-24">
         <MatImage src={img("vedika-about-first-color")} alt="Portrait of Vedika" priority className="mx-auto max-w-md" />
         <div>
-          <p className="kicker">{site.tagline}</p>
-          <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl">Hi, I'm Vedika.</h1>
-          <p className="mt-6 text-lg leading-relaxed">I'm an artist living in Dresden, and I study physics.</p>
+          <p className="kicker">Artist based in Dresden</p>
+          <h1 className="mt-4 text-4xl sm:text-5xl md:text-6xl">A curiosity for the unseen.</h1>
+          <p className="mt-6 text-lg leading-relaxed">I'm Vedika, a painter and physics student exploring the world through colour, light and observation.</p>
           <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
-            <p>I'm drawn to light on water, magnolias, tide pools, still life and landscape: subjects that reward patience and close looking. My work comes from the same instinct that takes me to physics: a need to look closely at things that feel larger than a single moment.</p>
-            <p className="font-display text-xl text-foreground">“Painting is where my curiosity takes a physical form.”</p>
+            <p>From the movement of water to the stillness of a flower, my work is inspired by the small details that invite us to pause and look more closely.</p>
+            <p className="font-display text-xl text-foreground">“There is extraordinary beauty in the ordinary, if we take the time to notice.”</p>
           </div>
         </div>
       </section>

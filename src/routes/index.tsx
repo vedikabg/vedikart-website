@@ -33,13 +33,17 @@ function Home() {
               className="mx-auto block h-auto max-h-[69vh] max-h-[69dvh] w-auto max-w-full bg-muted shadow-mat transition-opacity duration-300 group-hover:opacity-95"
             />
           </Link>
-          <figcaption className="mx-auto mt-5 flex max-w-[850px] flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border pb-5">
+          <figcaption className="mx-auto mt-5 flex max-w-[850px] flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-border pb-5">
             <div>
               <p className="font-display text-2xl italic leading-snug">{hero.title}</p>
               <p className="mt-1 text-sm text-muted-foreground">{[hero.medium, hero.size, hero.year].filter(Boolean).join(" · ")}</p>
               {availableNow.includes(hero.slug) ? <p className="mt-1 text-xs text-accent">Available now</p> : null}
             </div>
-            <Link to="/work" className={textLink}>See all paintings →</Link>
+            <nav aria-label="Explore the studio" className="flex flex-wrap items-center gap-x-5 gap-y-0 sm:justify-end">
+              <Link to="/work" className={textLink}>See all paintings →</Link>
+              <Link to="/prints" className={textLink}>Prints</Link>
+              <Link to="/commissions" className={textLink}>Commissions</Link>
+            </nav>
           </figcaption>
         </figure>
       </section>
@@ -47,14 +51,14 @@ function Home() {
       <HomeSelection heroSlug={hero.slug} />
 
       <section aria-labelledby="studio-links" className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <div className="grid items-center gap-8 border-t border-border pt-12 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16 md:pt-16">
-          <Link to="/about" className="mx-auto block w-fit max-w-full" aria-label="About Vedika">
+        <div className="grid items-center gap-8 border-t border-border pt-12 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-16 md:pt-16">
+          <Link to="/about" className="mx-auto block w-full max-w-full" aria-label="About Vedika">
             <img
-              src={img("vedika-studio-portrait")}
-              {...imageSize(img("vedika-studio-portrait"))}
-              alt="Vedika painting in her studio"
+              src={img("vedika-painting-process")}
+              {...imageSize(img("vedika-painting-process"))}
+              alt="Vedika painting in her studio beside her palette, brushes and flowers"
               loading="lazy"
-              className="block h-auto max-h-[440px] w-auto max-w-full"
+              className="block h-auto w-full max-w-full"
             />
           </Link>
           <div className="text-center sm:text-left">

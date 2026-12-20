@@ -13,13 +13,13 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-0 px-5 pt-2 sm:h-20 sm:flex-row sm:gap-6 sm:pt-0 md:h-24 md:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center whitespace-nowrap" aria-label="Vedikart Studio — home">
-          <Logo markClassName="h-8 w-8 md:h-11 md:w-11" textClassName="h-[1.45rem] md:h-[1.95rem]" />
+          <Logo className="w-[172px] md:w-[203px]" />
         </Link>
         <nav aria-label="Main" className="w-full sm:w-auto">
-          <ul className="flex items-center justify-center gap-8 text-sm sm:justify-end md:gap-10">
+          <ul className="flex items-center justify-center gap-5 text-sm min-[375px]:gap-7 sm:justify-end sm:gap-8 md:gap-10">
             {nav.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className={linkClass} activeProps={{ className: activeClass }}>
+                <Link to={n.to} className={linkClass} activeOptions={{ exact: n.to === "/" }} activeProps={{ className: activeClass }}>
                   {n.label}
                 </Link>
               </li>

@@ -10,7 +10,7 @@ export const site = {
   siteUrl: "https://vedikartstudio.com",
   showPrices: false,
   currency: "EUR",
-  commissionWindow: "eight to fourteen weeks",
+  commissionWindow: "2–10 weeks",
   replyWindow: "24 hours",
   noObligation: "No obligation. I'll reply by email.",
   sendingNote: "Sending, this can take a few seconds…",
@@ -30,6 +30,7 @@ export const site = {
 };
 
 export const nav = [
+  { to: "/", label: "Home" },
   { to: "/work", label: "Portfolio" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },

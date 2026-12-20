@@ -24,8 +24,14 @@ describe("prices", () => {
   it("preserves recorded sizes and their multiplication sign", () => {
     expect(artworkDescriptionLine({ medium: "Oil on canvas", size: "100 × 70 cm" })).toBe("Oil on canvas, 100 × 70 cm.");
   });
-  it("limits direct purchase enquiries to the three specified paintings", () => {
-    expect(availableNow).toEqual(["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed"]);
+  it("uses the owner-confirmed dimensions for the three featured paintings", () => {
+    expect(visibleArtworks().find((a) => a.title === "Vesper")?.size).toBe("50 × 70 cm");
+    expect(visibleArtworks().find((a) => a.title === "The Light I Almost Missed")?.size).toBe("30 × 40 cm");
+    expect(visibleArtworks().find((a) => a.title === "Sunset Tide")?.size).toBe("30 × 40 cm");
+    expect(visibleArtworks().every((a) => a.size)).toBe(true);
+  });
+  it("limits direct purchase enquiries to the four specified paintings", () => {
+    expect(availableNow).toEqual(["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed", "cascade"]);
   });
 });
 

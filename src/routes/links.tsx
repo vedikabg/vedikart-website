@@ -35,7 +35,7 @@ function Links() {
   const latest = getArtwork(latestSlug);
   return (
     <section className="mx-auto max-w-md px-5 pt-10 pb-20">
-      <div className="flex justify-center"><Logo markClassName="h-12 w-12" textClassName="h-9" /></div>
+      <div className="flex justify-center"><Logo /></div>
       <h1 className="mt-3 text-center font-display text-3xl">Hi, I'm Vedika.</h1>
       <p className="mt-2 text-center text-muted-foreground">An artist living in Dresden.</p>
       {latest ? (

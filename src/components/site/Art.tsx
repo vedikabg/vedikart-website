@@ -41,7 +41,7 @@ function Caption({ a, titleAs: Title = "h3" }: { a: Artwork; titleAs?: "h2" | "h
     <div className="mt-4 space-y-0.5">
       <Title className="font-display text-xl italic leading-snug">{a.title}</Title>
       {a.process?.length ? <p className="kicker !text-accent">Behind the scenes</p> : null}
-      <p className="text-sm text-muted-foreground">{a.medium.split(" on ")[0]} · {a.year}</p>
+      <p className="text-sm text-muted-foreground">{[a.medium.split(" on ")[0], a.size, a.year].filter(Boolean).join(" · ")}</p>
       {fact ? <p className="text-sm text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:hidden">{fact}</p> : null}
     </div>
   );
@@ -51,23 +51,24 @@ function Caption({ a, titleAs: Title = "h3" }: { a: Artwork; titleAs?: "h2" | "h
  * Orientation-grouped justified rows: every frame in a row shares one image height.
  * Full rows fill the width (flex-grow = ratio, basis = mat padding); short rows sit centred at the target height.
  */
-export function GalleryRows({ works, priorityCount = 0, captions = true, group = true, landscapeHeight = 300, uprightHeight = 340, titleAs = "h3", className }: {
-  works: Artwork[]; priorityCount?: number; captions?: boolean; group?: boolean; landscapeHeight?: number; uprightHeight?: number;
+export function GalleryRows({ works, priorityCount = 0, captions = true, group = true, uprightFirst = false, landscapeHeight = 300, uprightHeight = 340, titleAs = "h3", className }: {
+  works: Artwork[]; priorityCount?: number; captions?: boolean; group?: boolean; uprightFirst?: boolean; landscapeHeight?: number; uprightHeight?: number;
   /** Heading level for painting titles: "h2" when the gallery sits straight under the page's h1. */
   titleAs?: "h2" | "h3"; className?: string;
 }) {
   const visible = visibleArtworks(works);
   const groups = group ? groupRows(visible) : [{ kind: "upright" as const, rows: visible.length ? [visible] : [], perRow: visible.length }];
+  if (uprightFirst) groups.reverse();
   let idx = 0;
   return (
-    <div className={cn("space-y-16 md:space-y-24", className)}>
+    <div className={cn("space-y-10 sm:space-y-16 md:space-y-24", className)}>
       {groups.map((g) => (
-        <div key={g.kind} className="space-y-10 md:space-y-16">
+        <div key={g.kind} className="space-y-7 sm:space-y-10 md:space-y-16">
           {g.rows.map((row) => {
             const full = row.length === g.perRow && row.length > 1;
             const h = g.kind === "landscape" ? landscapeHeight : uprightHeight;
             return (
-              <div key={row.map((r) => r.slug).join()} className={cn("flex flex-col gap-10 sm:flex-row sm:gap-10", !full && "sm:justify-center")}>
+              <div key={row.map((r) => r.slug).join()} className={cn("flex flex-col gap-7 sm:flex-row sm:gap-10", !full && "sm:justify-center")}>
                 {row.map((a) => {
                   const r = imageRatio(a.image);
                   const i = idx++;
@@ -110,11 +111,11 @@ export function ThumbRow({ works, heightClass = "h-20" }: { works: Artwork[]; he
   );
 }
 
-export function PageIntro({ kicker, title, children }: { kicker: string; title: string; children?: ReactNode }) {
+export function PageIntro({ kicker, title, children }: { kicker?: string; title: string; children?: ReactNode }) {
   return (
     <section className="mx-auto max-w-4xl px-5 pb-12 pt-16 text-center md:pb-16 md:pt-24">
-      <p className="kicker">{kicker}</p>
-      <h1 className="mt-4 text-4xl leading-tight md:text-6xl">{title}</h1>
+      {kicker ? <p className="kicker">{kicker}</p> : null}
+      <h1 className={cn("text-4xl leading-tight md:text-6xl", kicker && "mt-4")}>{title}</h1>
       {children ? <div className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{children}</div> : null}
     </section>
   );

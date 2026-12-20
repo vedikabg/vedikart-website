@@ -3,7 +3,7 @@ import { visibleArtworks } from "./artworks";
 export interface Collection { slug: string; number: string; title: string; cover: string; summary: string; statement: string }
 
 export const collections: Collection[] = [
-  { slug: "water-and-light", number: "01", title: "Water & Light", cover: "lakeside-banyan",
+  { slug: "water-and-light", number: "01", title: "Water & Light", cover: "jetty-at-sunset",
     summary: "Rivers, lakes, falling water and open sky — paintings that follow light as it moves across a surface.",
     statement: "Water is never painted as water here; it is painted as reflected light. Some of these began outdoors and were finished slowly in the studio." },
   { slug: "table-studies", number: "02", title: "Table Studies", cover: "lime-slices",

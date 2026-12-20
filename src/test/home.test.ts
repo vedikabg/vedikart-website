@@ -28,6 +28,8 @@ describe("home page calls to action", () => {
   });
   it("opens with the painting, no slogan or intro paragraph", () => {
     expect(labels).toContain("see all paintings");
+    expect(labels).toContain("prints");
+    expect(labels).toContain("commissions");
     expect(src).not.toContain("I study the universe");
     expect(src).not.toContain("View the work");
   });
@@ -41,7 +43,7 @@ describe("portfolio-first presentation", () => {
     expect(home).not.toContain("Enquire to buy");
   });
   it("has a compact main navigation and keeps gallery controls non-commercial", () => {
-    expect(nav.map((n) => n.label)).toEqual(["Portfolio", "About", "Contact"]);
+    expect(nav.map((n) => n.label)).toEqual(["Home", "Portfolio", "About", "Contact"]);
     const gallery = readFileSync(resolve(process.cwd(), "src/routes/work.index.tsx"), "utf8");
     expect(gallery).not.toContain("ShopToggle");
     expect(gallery).not.toContain("PaintingPicker");

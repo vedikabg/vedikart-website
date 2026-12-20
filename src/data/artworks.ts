@@ -28,35 +28,35 @@ export interface Artwork {
 }
 
 export const artworks: Artwork[] = [
-  { slug: "the-light-i-almost-missed", title: "The Light I Almost Missed", year: 2026, medium: "Acrylic on canvas", size: null, category: "Acrylic", collection: "atmospheres", price: null, status: "available", printable: false, image: "the-light-i-almost-missed", themes: [],
+  { slug: "the-light-i-almost-missed", title: "The Light I Almost Missed", year: 2026, medium: "Acrylic on canvas", size: "30 × 40 cm", category: "Acrylic", collection: "atmospheres", price: null, status: "available", printable: true, image: "the-light-i-almost-missed", themes: [],
     story: "A lone figure at the edge of a glowing opening, with fluid reds, teals and whites swirling overhead like a nebula.",
     description: "Poured and layered acrylic in deep red, teal and white forms an arch of light around a small black silhouette, who stands on a dark reflective ground looking into the glow.",
     process: [] },
-  { slug: "magnolia-nocturne", title: "Vesper", year: 2026, medium: "Oil on canvas", size: null, category: "Oil", collection: "atmospheres", price: null, status: "available", printable: false, image: "magnolia-study-color", themes: ["foliage"],
+  { slug: "magnolia-nocturne", title: "Vesper", year: 2026, medium: "Oil on canvas", size: "50 × 70 cm", category: "Oil", collection: "atmospheres", price: null, status: "available", printable: true, image: "magnolia-study-color", themes: ["foliage"],
     story: "A new study of magnolia blossoms, where luminous petals and deep foliage emerge against a richly layered blue ground.",
     description: "A contemporary floral study of magnolia blossoms and buds spreading across a deep blue ground, with softly modelled petals and a sweeping branch structure." },
-  { slug: "sunset-tide", title: "Sunset Tide", year: 2026, medium: "Oil on canvas", size: null, category: "Oil", collection: "water-and-light", price: null, status: "available", printable: false, image: "sunset-tide", themes: ["water", "dusk"],
+  { slug: "sunset-tide", title: "Sunset Tide", year: 2026, medium: "Oil on canvas", size: "30 × 40 cm", category: "Oil", collection: "water-and-light", price: null, status: "available", printable: true, image: "sunset-tide", themes: ["water", "dusk"],
     story: "A study of the last light spreading across moving water, from the bright horizon to the breaking waves at shore.",
     description: "A warm sunset seascape with layered clouds, a glowing reflection across the water and softly breaking waves along the shoreline." },
   { slug: "coffee-between-continents", title: "Coffee Between Continents", year: 2025, medium: "Oil on canvas", size: "100 × 70 cm", category: "Oil", collection: "atmospheres", price: 1400, status: "available", printable: false, image: "coffee-between-continents", themes: [],
     story: "One of the most renowned projects of my career — painted for Café Amate in Dresden to tell their coffee story, and the largest canvas I have done so far.",
     description: "A large oil painting: a woman breathes in the steam of her cup in a European old-town square, while a stream of coffee pours down from a floating grove and the map of Mexico hangs in the sky with a hummingbird, dancers and a stepped pyramid inside it." },
-  { slug: "lakeside-banyan", title: "Lakeside Banyan", year: 2025, medium: "Watercolour and ink on paper", size: "38 × 28 cm", category: "Watercolour", collection: "water-and-light", price: 320, status: "available", printable: true, image: "lakeside-banyan", themes: ["water", "foliage"],
+  { slug: "lakeside-banyan", hidden: true, title: "Lakeside Banyan", year: 2025, medium: "Watercolour and ink on paper", size: "38 × 28 cm", category: "Watercolour", collection: "water-and-light", price: 320, status: "available", printable: true, image: "lakeside-banyan", themes: ["water", "foliage"],
     story: "An early watercolour from my practice days — made while I was still learning the medium, simply to practise.",
     description: "An old banyan holds the right side of the picture while a village floats on the far shore." },
   { slug: "water-conservation", hidden: true, title: "Water Conservation", year: 2024, medium: "Watercolour and poster colour on paper", size: "56 × 38 cm", category: "Watercolour", collection: "atmospheres", price: 420, status: "available", printable: true, image: "water-conservation", themes: ["water"],
     story: "Made during my university days to represent water conservation — a face, a cupped hand and a running tap, all sharing one body of water.",
     description: "A large paper work on a black ground: a profile grown through with trees, a cupped hand holding a reef, and a running tap above it. Painted in watercolour and poster colour with hand-lettered text." },
-  { slug: "cascade", title: "Cascade", year: 2026, medium: "Oil on canvas", size: "30 × 30 cm", category: "Oil", collection: "water-and-light", price: 450, status: "available", printable: false, image: "cascade", themes: ["water"],
+  { slug: "cascade", title: "Cascade", year: 2026, medium: "Oil on canvas", size: "30 × 30 cm", category: "Oil", collection: "water-and-light", price: 450, status: "available", printable: true, image: "cascade", themes: ["water"],
     story: "From my oil painting practice series — the falling water was worked and reworked until it broke properly.",
     description: "A stepped waterfall in oil on canvas. The white water was worked last, dry-brushed over the rock so the falling edges keep their broken texture." },
-  { slug: "leaf-canopy", title: "Leaf Canopy", year: 2025, medium: "Watercolour on cold-pressed paper", size: "30 × 21 cm", category: "Watercolour", collection: "atmospheres", price: 260, status: "available", printable: true, image: "leaf-canopy", themes: ["foliage"],
+  { slug: "leaf-canopy", title: "Leaf Canopy", year: 2025, medium: "Watercolour on cold-pressed paper", size: "30 × 21 cm", category: "Watercolour", collection: "atmospheres", price: 260, status: "available", printable: false, image: "leaf-canopy", themes: ["foliage"],
     story: "A new watercolour technique I was trying — this entire pattern is built from a single colour, layered leaf over leaf.",
     description: "Overlapping sprigs of foliage painted in transparent layers of one colour against a deep green ground, each leaf a single confident wash." },
-  { slug: "lime-slices", title: "Lime Slices", year: 2020, medium: "Coloured pencil on paper", size: "21 × 12 cm", category: "Coloured Pencil", collection: "table-studies", price: 240, status: "available", printable: true, image: "lime-slices", themes: ["still-life"],
+  { slug: "lime-slices", title: "Lime Slices", year: 2020, medium: "Coloured pencil on paper", size: "21 × 12 cm", category: "Coloured Pencil", collection: "table-studies", price: 240, status: "available", printable: false, image: "lime-slices", themes: ["still-life"],
     story: "A pencil study made during the corona lockdown to refine my pencil skills — and it came out as one of my favourites.",
     description: "Cut limes filling the whole sheet, rendered in coloured pencil and burnished until the flesh turns translucent and the pith reads as light rather than white." },
-  { slug: "mangrove-at-dusk", title: "Mangrove at Dusk", year: 2024, medium: "Watercolour and ink on paper", size: "38 × 28 cm", category: "Watercolour", collection: "atmospheres", price: 300, status: "available", printable: true, image: "mangrove-dusk", themes: ["foliage", "dusk"],
+  { slug: "mangrove-at-dusk", title: "Mangrove at Dusk", year: 2024, medium: "Watercolour and ink on paper", size: "38 × 28 cm", category: "Watercolour", collection: "atmospheres", price: 300, status: "available", printable: false, image: "mangrove-dusk", themes: ["foliage", "dusk"],
     story: "A watercolour made again for practice — bare, twisting trees against a sky that kept pink, blue and green all at once.",
     description: "Bare, twisting branches against a shifting sky. Ink drawn into damp watercolour so the trees bleed slightly into the wash." },
   { slug: "wide-sky-low-shore", title: "Wide Sky, Low Shore", year: 2024, medium: "Acrylic on canvas board", size: "30 × 40 cm", category: "Acrylic", collection: "water-and-light", price: 340, status: "available", printable: false, image: "wide-sky-shore", themes: ["water"],
@@ -113,8 +113,8 @@ export const artworks: Artwork[] = [
 ];
 
 export const featuredSlug = "magnolia-nocturne";
-export const availableNow = ["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed"];
-export const selectedSlugs = ["magnolia-nocturne", "the-light-i-almost-missed", "cascade", "leaf-canopy", "lakeside-banyan", "jetty-at-sunset"];
+export const availableNow = ["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed", "cascade"];
+export const selectedSlugs = ["magnolia-nocturne", "the-light-i-almost-missed", "cascade", "leaf-canopy", "jetty-at-sunset"];
 
 export function visibleArtworks(list: Artwork[] = artworks): Artwork[] {
   return list.filter((a) => !a.hidden);
