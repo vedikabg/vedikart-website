@@ -65,14 +65,14 @@ export function PrintsView() {
       </section>
       <Dialog open={!!order} onOpenChange={(o) => !o && setOrder(null)}>
         <DialogContent className="max-h-[92vh] overflow-y-auto bg-background sm:max-w-xl">
-          <DialogTitle className="font-display text-2xl font-normal">Order a print — {a?.title}</DialogTitle>
-          <DialogDescription>Send the order request and I will confirm the edition number, shipping cost and payment details within {site.replyWindow}.</DialogDescription>
+          <DialogTitle className="font-display text-2xl font-normal">Enquire about a print — {a?.title}</DialogTitle>
+          <DialogDescription>Send an enquiry and I will confirm the edition number, shipping cost and payment details within {site.replyWindow}.</DialogDescription>
           {order ? (
             <EnquiryForm
               key={order.p.slug + order.opt}
               type="print"
               artwork={a?.title ?? order.p.slug}
-              submitLabel="Send order request"
+              submitLabel="Send enquiry"
               extra={
                 <>
                   <Field id="print-option" label="Option">

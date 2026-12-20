@@ -13,14 +13,14 @@ export const Route = createFileRoute("/commissions")({
 });
 
 const steps = [
-  ["Tell me your idea", "The room, the feeling, any references and a budget range."],
+  ["Tell me your idea", "The room, the feeling and any references."],
   ["Agree the direction", "Sketches, colour notes and a fixed quote before I start."],
   ["Making it", "I send progress photos as I paint."],
   ["Delivery", "Packed carefully, insured and shipped, with a certificate of authenticity."],
 ] as const;
 
 const faq = [
-  ["How much does it cost?", "I send a fixed quote based on your idea and budget. It doesn't change later."],
+  ["How much does it cost?", "I send a fixed quote based on your idea before I start. It doesn't change later."],
   ["How long does it take?", `Usually ${site.commissionWindow} from the agreed direction.`],
   ["What if it doesn't work in the room?", "You see progress photos while I paint, so we can change it before it ships."],
 ] as const;
@@ -71,12 +71,6 @@ function Commissions() {
                     <Field id="c-where" label="Where will it hang?"><Input id="c-where" name="d_where" maxLength={200} className="bg-card" /></Field>
                     <Field id="c-size" label="Size"><Input id="c-size" name="d_size" maxLength={100} placeholder="e.g. 50 × 70 cm" className="bg-card" /></Field>
                     <Field id="c-colours" label="Colours"><Input id="c-colours" name="d_colours" maxLength={200} className="bg-card" /></Field>
-                    <Field id="c-budget" label="Budget range">
-                      <select id="c-budget" name="d_budget" className={selectClass} defaultValue="">
-                        <option value="">Choose…</option>
-                        {["€250–500", "€500–1,000", "€1,000–2,500", "€2,500+", "Not sure yet"].map((o) => <option key={o}>{o}</option>)}
-                      </select>
-                    </Field>
                     <Field id="c-needed" label="Needed by"><Input id="c-needed" name="d_needed_by" type="date" className="bg-card" /></Field>
                   </div>
                 </>

@@ -18,7 +18,7 @@ import { parseSizeCm } from "@/lib/picker";
 import { getCollection } from "@/data/collections";
 import { visiblePrints } from "@/data/prints";
 import { site } from "@/data/site";
-import { getOrientation } from "@/lib/gallery";
+import { getOrientation, portfolioNeighbours } from "@/lib/gallery";
 import { absoluteUrl, img, imageSize } from "@/lib/images";
 import { artworkDescriptionLine } from "@/lib/pricing";
 import { jsonLd, paintingDescription, seo } from "@/lib/seo";
@@ -74,6 +74,7 @@ function Detail() {
   const print = visiblePrints.find((p) => p.artwork === a.slug);
   const studio = studioPhotos.map((_, i, all) => all[(i + [...a.slug].reduce((h, c) => h + c.charCodeAt(0), 0)) % all.length]!);
   const forSale = availableNow.includes(a.slug);
+  const { previous, next } = portfolioNeighbours(a.slug);
   const rows: [string, string][] = [["Year", String(a.year)], ["Medium", a.medium], ...(a.size ? [["Dimensions", a.size] as [string, string]] : []), ["Collection", col?.title ?? "—"]];
   return (
     <>
@@ -116,8 +117,7 @@ function Detail() {
               <p>{a.description}</p>
             </ReadMore>
             {parseSizeCm(a.size) ? <Button variant="outline" type="button" onClick={() => setWall(true)} className="mt-6 rounded-none">See it on a wall</Button> : null}
-            <p className="mt-6 border-l-2 border-accent pl-4 text-sm">{site.trustLine}</p>
-            {print ? <Link to="/prints" hash={print.slug} className="link-arrow mt-6 inline-block">Order a print →</Link> : null}
+            {print ? <Link to="/prints" hash={print.slug} className="link-arrow mt-6 inline-block">Enquire about a print →</Link> : null}
           </div>
         );
         return wide ? (
@@ -132,6 +132,24 @@ function Detail() {
           </section>
         );
       })()}
+      {previous || next ? (
+        <nav aria-label="Browse paintings" className="mx-auto max-w-[1200px] px-5 pb-12 md:px-8 md:pb-16">
+          <div className="grid grid-cols-2 gap-4 border-y border-border py-5 sm:gap-8">
+            {previous ? (
+              <Link to="/work/$slug" params={{ slug: previous.slug }} className="group min-h-11">
+                <span className="block text-xs text-muted-foreground">← Previous painting</span>
+                <span className="mt-1 block font-display text-lg italic group-hover:text-accent">{previous.title}</span>
+              </Link>
+            ) : <span aria-hidden="true" />}
+            {next ? (
+              <Link to="/work/$slug" params={{ slug: next.slug }} className="group min-h-11 text-right">
+                <span className="block text-xs text-muted-foreground">Next painting →</span>
+                <span className="mt-1 block font-display text-lg italic group-hover:text-accent">{next.title}</span>
+              </Link>
+            ) : null}
+          </div>
+        </nav>
+      ) : null}
       <TwoNotebooks entry={getNotebook(a.slug)} />
       <section className="mx-auto max-w-[1200px] px-5 pb-16 md:px-8">
         <h2 className="text-2xl md:text-3xl">{a.process?.length ? `Behind the scenes: ${a.title}` : "In the studio"}</h2>
@@ -146,12 +164,11 @@ function Detail() {
             </li>
           ))}
         </ul>
-        <Link to="/commissions" className="link-arrow mt-6 inline-flex min-h-11 items-center text-sm">Want progress photos of your own commission? I send them along the way →</Link>
       </section>
       {more.length ? (
         <section className="mx-auto max-w-[1200px] px-5 pb-[72px] md:px-8 md:pb-[120px]">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-3xl md:text-4xl">You might also like</h2>
+            <h2 className="text-3xl md:text-4xl">Related paintings</h2>
             <button type="button" onClick={() => setSeed((n) => n + 1)} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-accent">Shuffle</button>
           </div>
           <GalleryRows works={more} group={false} uprightHeight={getOrientation(more[0]!) === "landscape" ? 220 : 300} className="mt-10" />
@@ -167,7 +184,7 @@ function Detail() {
       {(
         <section className="scroll-mt-28 bg-blush/70 pt-16 pb-28 md:pb-16" id="enquire">
           <div className="mx-auto max-w-2xl px-5">
-            <h2 className="text-3xl">{forSale ? "Want to buy this one?" : "Interested in this painting?"}</h2>
+            <h2 className="text-3xl">Enquire about this painting</h2>
             <HowBuyingWorks className="mt-6" />
             <div className="mt-8">
               <EnquiryForm type="artwork" artwork={a.title} submitLabel="Send enquiry" defaultMessage={`I'm interested in "${a.title}" (${a.year}).`} />
