@@ -25,7 +25,7 @@ describe("home page calls to action", () => {
     expect(new Set(labels).size).toBe(labels.length);
   });
   it("opens with the painting, no slogan or intro paragraph", () => {
-    expect(labels).toContain("see all paintings");
+    expect(labels).toContain("view portfolio");
     expect(labels).toContain("prints");
     expect(labels).toContain("commissions");
     expect(src).not.toContain("I study the universe");
