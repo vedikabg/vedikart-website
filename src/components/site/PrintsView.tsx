@@ -87,7 +87,7 @@ export function PrintsView() {
                   )}
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field id="print-country" label="Shipping country"><Input id="print-country" name="d_shipping_country" required maxLength={80} autoComplete="country-name" className="bg-card" /></Field>
-                    <Field id="print-qty" label="Quantity"><Input id="print-qty" name="d_quantity" type="number" min={1} max={10} defaultValue={1} className="bg-card" /></Field>
+                    <Field id="print-qty" label="Quantity"><Input id="print-qty" name="d_quantity" type="number" required min={1} max={10} defaultValue={1} className="bg-card" /></Field>
                   </div>
                 </>
               }

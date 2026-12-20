@@ -30,8 +30,17 @@ describe("curated print enquiries", () => {
       (form.querySelector('[name="option"]') as HTMLInputElement).value = "30 cm wide, unframed";
       (form.querySelector('[name="name"]') as HTMLInputElement).value = "Anna";
       (form.querySelector('[name="email"]') as HTMLInputElement).value = "anna@example.com";
+      const submit = async () => { await act(async () => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); }); };
+      await submit();
+      expect(dialog.querySelector('[role="alert"]')?.textContent).toContain("shipping country");
+      expect(submitEnquiry).not.toHaveBeenCalled();
       (form.querySelector('[name="d_shipping_country"]') as HTMLInputElement).value = "Germany";
-      await act(async () => { form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })); });
+      (form.querySelector('[name="d_quantity"]') as HTMLInputElement).value = "0";
+      await submit();
+      expect(dialog.querySelector('[role="alert"]')?.textContent).toContain("quantity between 1 and 10");
+      expect(submitEnquiry).not.toHaveBeenCalled();
+      (form.querySelector('[name="d_quantity"]') as HTMLInputElement).value = "2";
+      await submit();
       expect(submitEnquiry).toHaveBeenCalledWith(expect.objectContaining({
         type: "print", artwork: "Vesper", option: "30 cm wide, unframed",
       }));
