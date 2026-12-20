@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { artAlt } from "@/components/site/Art";
-import { HomeSelection } from "@/components/site/HomeSelection";
+import { studioSocialLinks } from "@/data/site";
 import { availableNow, featuredSlug, getArtwork, visibleArtworks } from "@/data/artworks";
 import { img, imageSize } from "@/lib/images";
 import { seo } from "@/lib/seo";
@@ -48,7 +48,19 @@ function Home() {
         </figure>
       </section>
 
-      <HomeSelection heroSlug={hero.slug} />
+      <section aria-labelledby="follow-studio" className="mx-auto max-w-[1200px] px-5 md:px-8">
+        <div className="mx-auto flex max-w-[850px] flex-col items-start gap-4 py-8 sm:flex-row sm:items-center sm:justify-between md:py-12">
+          <h2 id="follow-studio" className="text-2xl">Follow the studio</h2>
+          <nav aria-label="Social media" className="flex flex-wrap gap-3">
+            {studioSocialLinks.map(({ label, href }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center border border-foreground/30 px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background">
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       <section aria-labelledby="studio-links" className="mx-auto max-w-[1200px] px-5 md:px-8">
         <div className="grid items-center gap-8 border-t border-border pt-12 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-16 md:pt-16">
