@@ -47,14 +47,14 @@ function Home() {
       <HomeSelection heroSlug={hero.slug} />
 
       <section aria-labelledby="studio-links" className="mx-auto max-w-[1200px] px-5 md:px-8">
-        <div className="grid items-center gap-8 border-t border-border pt-12 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16 md:pt-16">
-          <Link to="/about" className="mx-auto block w-fit max-w-full" aria-label="About Vedika">
+        <div className="grid items-center gap-8 border-t border-border pt-12 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-16 md:pt-16">
+          <Link to="/about" className="mx-auto block w-full max-w-full" aria-label="About Vedika">
             <img
-              src={img("vedika-studio-portrait")}
-              {...imageSize(img("vedika-studio-portrait"))}
-              alt="Vedika painting in her studio"
+              src={img("vedika-painting-process")}
+              {...imageSize(img("vedika-painting-process"))}
+              alt="Vedika painting in her studio beside her palette, brushes and flowers"
               loading="lazy"
-              className="block h-auto max-h-[440px] w-auto max-w-full"
+              className="block h-auto w-full max-w-full"
             />
           </Link>
           <div className="text-center sm:text-left">
