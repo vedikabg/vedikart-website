@@ -29,6 +29,12 @@ export const site = {
     "I do not want to be fixed to one medium or one subject. Watercolour can stay fluid; oil can hold depth; charcoal carries emotion; pencil rewards patience. I move between them because each one shows something the others cannot.",
 };
 
+// Only confirmed profile URLs are shown on the homepage.
+export const studioSocialLinks: { label: string; href: string }[] = [
+  { label: "Instagram", href: site.instagramUrl },
+  { label: "YouTube", href: "https://www.youtube.com/@vedikartstudio" },
+];
+
 export const nav = [
   { to: "/", label: "Home" },
   { to: "/work", label: "Portfolio" },
