@@ -2,7 +2,7 @@
 export interface Chapter { n: string; kicker: string; title: string; line: string; works: string[]; paras: string[] }
 
 export const chapters: Chapter[] = [
-  { n: "01", line: `I grew up around water — and learned to let it move the paint.`, kicker: "Where the looking began", title: "Water first", works: ["lakeside-banyan", "wide-sky-low-shore"], paras: [
+  { n: "01", line: `I grew up around water — and learned to let it move the paint.`, kicker: "Where the looking began", title: "Water first", works: ["wide-sky-low-shore"], paras: [
     "I grew up where water is never scenery. It is the thing you plan a day around — the lake at dawn, the river that changes the road, the puddle that holds a whole sky after rain. Long before I understood anything about painting, I was already collecting those reflections without meaning to.",
     "The first works that stayed with me were the ones where I stopped describing a place and simply let the water on the paper do what water does. Spreading, pooling, taking the pigment somewhere I had not planned. That is still the moment a painting becomes worth keeping."] },
   { n: "02", line: `One cut lime, for as long as it took. Pencil taught me patience.`, kicker: "Learning patience", title: "The patience of a lime", works: ["lime-slices", "limes", "grapes-on-the-vine"], paras: [

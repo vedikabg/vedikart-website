@@ -9,7 +9,6 @@ export const homeSlugs = [
   "the-light-i-almost-missed",
   "coffee-between-continents",
   "cascade",
-  "lakeside-banyan",
   "leaf-canopy",
   "jetty-at-sunset",
   "stag-in-the-mist",

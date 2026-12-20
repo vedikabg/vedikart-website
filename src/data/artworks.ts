@@ -41,7 +41,7 @@ export const artworks: Artwork[] = [
   { slug: "coffee-between-continents", title: "Coffee Between Continents", year: 2025, medium: "Oil on canvas", size: "100 × 70 cm", category: "Oil", collection: "atmospheres", price: 1400, status: "available", printable: false, image: "coffee-between-continents", themes: [],
     story: "One of the most renowned projects of my career — painted for Café Amate in Dresden to tell their coffee story, and the largest canvas I have done so far.",
     description: "A large oil painting: a woman breathes in the steam of her cup in a European old-town square, while a stream of coffee pours down from a floating grove and the map of Mexico hangs in the sky with a hummingbird, dancers and a stepped pyramid inside it." },
-  { slug: "lakeside-banyan", title: "Lakeside Banyan", year: 2025, medium: "Watercolour and ink on paper", size: "38 × 28 cm", category: "Watercolour", collection: "water-and-light", price: 320, status: "available", printable: true, image: "lakeside-banyan", themes: ["water", "foliage"],
+  { slug: "lakeside-banyan", hidden: true, title: "Lakeside Banyan", year: 2025, medium: "Watercolour and ink on paper", size: "38 × 28 cm", category: "Watercolour", collection: "water-and-light", price: 320, status: "available", printable: true, image: "lakeside-banyan", themes: ["water", "foliage"],
     story: "An early watercolour from my practice days — made while I was still learning the medium, simply to practise.",
     description: "An old banyan holds the right side of the picture while a village floats on the far shore." },
   { slug: "water-conservation", hidden: true, title: "Water Conservation", year: 2024, medium: "Watercolour and poster colour on paper", size: "56 × 38 cm", category: "Watercolour", collection: "atmospheres", price: 420, status: "available", printable: true, image: "water-conservation", themes: ["water"],
@@ -114,7 +114,7 @@ export const artworks: Artwork[] = [
 
 export const featuredSlug = "magnolia-nocturne";
 export const availableNow = ["sunset-tide", "magnolia-nocturne", "the-light-i-almost-missed"];
-export const selectedSlugs = ["magnolia-nocturne", "the-light-i-almost-missed", "cascade", "leaf-canopy", "lakeside-banyan", "jetty-at-sunset"];
+export const selectedSlugs = ["magnolia-nocturne", "the-light-i-almost-missed", "cascade", "leaf-canopy", "jetty-at-sunset"];
 
 export function visibleArtworks(list: Artwork[] = artworks): Artwork[] {
   return list.filter((a) => !a.hidden);

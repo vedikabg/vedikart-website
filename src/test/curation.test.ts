@@ -7,7 +7,7 @@ import { chapters } from "@/data/story";
 import { pickPaintings } from "@/lib/picker";
 import { pickRelated } from "@/lib/related";
 
-const hiddenSlugs = ["leo", "straw-hat", "water-conservation", "child-in-pink", "forest-stream", "cottage-by-the-bridge"];
+const hiddenSlugs = ["leo", "straw-hat", "water-conservation", "child-in-pink", "forest-stream", "cottage-by-the-bridge", "lakeside-banyan"];
 
 describe("public artwork curation", () => {
   for (const slug of hiddenSlugs) {
@@ -29,13 +29,15 @@ describe("public artwork curation", () => {
     expect(visibleArtworks([{ ...leo, hidden: false }]).map((a) => a.slug)).toEqual(["leo"]);
   });
   it("counts only the curated paintings", () => {
-    expect(visibleArtworks()).toHaveLength(21);
-    expect(visibleArtworks().filter((a) => a.collection !== "the-archive")).toHaveLength(21);
+    expect(visibleArtworks()).toHaveLength(20);
+    expect(visibleArtworks().filter((a) => a.collection !== "the-archive")).toHaveLength(20);
   });
-  it("hides the Water Conservation print without deleting it", () => {
-    expect(prints.some((p) => p.artwork === "water-conservation")).toBe(true);
-    expect(visiblePrints.some((p) => p.artwork === "water-conservation")).toBe(false);
-    expect(visiblePrints).toHaveLength(4);
+  it("hides prints of hidden paintings without deleting them", () => {
+    for (const slug of ["water-conservation", "lakeside-banyan"]) {
+      expect(prints.some((p) => p.artwork === slug)).toBe(true);
+      expect(visiblePrints.some((p) => p.artwork === slug)).toBe(false);
+    }
+    expect(visiblePrints).toHaveLength(3);
   });
   it("lists only collections with at least two visible works", () => {
     expect(visibleCollections.map((c) => c.slug)).toEqual(["water-and-light", "table-studies", "atmospheres", "portraits-and-figures"]);
@@ -43,6 +45,8 @@ describe("public artwork curation", () => {
     expect(worksIn("portraits-and-figures").map((a) => a.slug)).toEqual(["cow-and-calf", "unbound"]);
     expect(countIn("the-archive")).toBe(0);
     expect(collections.find((c) => c.slug === "the-archive")?.cover).toBe("cottage-bridge");
+    expect(worksIn("water-and-light").some((a) => a.slug === "lakeside-banyan")).toBe(false);
+    expect(visibleCollections.every((c) => worksIn(c.slug).some((a) => a.image === c.cover || a.slug === c.cover))).toBe(true);
   });
   it("replaces hidden hand-picked works", () => {
     expect(selectedSlugs).toContain("jetty-at-sunset");
